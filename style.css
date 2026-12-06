@@ -1,1 +1,76 @@
-*{box-sizing:border-box}body{margin:0;background:#0b1220;color:#f5f7fb;font:16px system-ui,sans-serif}.app{max-width:720px;margin:auto;padding:22px 16px 36px}header{display:flex;align-items:center;gap:13px;margin:8px 0 22px}.logo{background:#6c63ff;border-radius:15px;padding:13px;font-weight:800}h1,h2,p{margin-top:0}h1{font-size:23px;margin-bottom:2px}header p,.muted{color:#aab4c5}.welcome,.panel{background:#151f31;border:1px solid #26334a;border-radius:20px;padding:20px;margin-bottom:16px}.tag{font-size:11px;letter-spacing:2px;color:#9d9aff}.welcome h2{margin:10px 0}.welcome label{display:block;margin:18px 0 7px;color:#cbd5e1}select,input{background:#0d1728;color:white;border:1px solid #34435e;border-radius:12px;padding:12px;width:100%;font:inherit}nav{display:flex;gap:7px;overflow:auto;margin:18px 0}.tab,form button{border:0;border-radius:12px;padding:11px 14px;background:#26334a;color:white;font-weight:650}.tab.active,form button{background:#6c63ff}.lesson,.word{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid #29364b}.lesson:last-child,.word:last-child{border:0}.lesson p{color:#aab4c5;margin:4px 0 0}.lesson span{background:#302e69;color:#c9c7ff;border-radius:9px;padding:5px 9px}.hidden{display:none}.chat{min-height:120px;max-height:300px;overflow:auto;margin:15px 0}.bubble{padding:12px 14px;border-radius:14px;margin:8px 0;max-width:90%;line-height:1.45}.bot{background:#26334a}.user{background:#39348b;margin-left:auto}form{display:flex;gap:8px}form input{min-width:0}form button{white-space:nowrap}#count{font-size:42px;color:#aaa5ff}footer{text-align:center;color:#8290a6;font-size:12px;margin-top:25px}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 18px;
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 25px 10px;
+  background: #1d2b45;
+  border-radius: 18px;
+  margin-bottom: 20px;
+}
+
+header h1 {
+  color: #65d6ff;
+  margin: 0 0 8px;
+}
+
+header p {
+  color: #cbd5e1;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+nav button {
+  flex: 1;
+  padding: 12px 5px;
+  border: 0;
+  border-radius: 12px;
+  background: #263750;
+  color: white;
+  font-weight: bold;
+}
+
+h2 {
+  color: #65d6ff;
+}
+
+.lesson {
+  display: block;
+  width: 100%;
+  padding: 17px;
+  margin: 12px 0;
+  border: 1px solid #344761;
+  border-radius: 14px;
+  background: #1d2b45;
+  color: white;
+  text-align: left;
+  font-size: 16px;
+}
+
+.lesson:active,
+nav button:active {
+  background: #087ca5;
+}
+
+.hidden {
+  display: none;
+}
+
+#lessonContent {
+  margin-top: 20px;
+  line-height: 1.7;
+}
