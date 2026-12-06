@@ -2,46 +2,344 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>English AI</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English AI</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101522;color:white;
+ font-family:Arial,sans-serif;padding-bottom:85px
+}
+header{
+ background:#192338;padding:22px 16px;
+ border-bottom:1px solid #2d3b55
+}
+header h1{margin:0;color:#65a9ff;font-size:27px}
+header p{color:#b8c4d8;margin-bottom:0}
+main{padding:16px;max-width:700px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+h2{color:#72b5ff}
+.card{
+ background:#1b263b;padding:16px;margin:12px 0;
+ border-radius:14px;border:1px solid #2c3c58
+}
+button{
+ background:#347ee8;color:white;border:0;
+ padding:12px 15px;border-radius:10px;
+ font-size:15px;cursor:pointer;margin:4px
+}
+button:active{opacity:.8}
+.levels{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:10px
+}
+.levels button{margin:0;padding:18px 5px;font-weight:bold}
+input{
+ width:100%;padding:14px;border-radius:10px;
+ border:1px solid #3c4c68;background:#172238;
+ color:white;font-size:16px;margin:8px 0
+}
+nav{
+ position:fixed;bottom:0;left:0;width:100%;
+ background:#192338;display:flex;overflow-x:auto;
+ border-top:1px solid #35445e;padding:8px 3px;
+ z-index:10
+}
+nav button{
+ flex:1;min-width:65px;font-size:12px;
+ padding:10px 5px;background:transparent;color:#c5d4e9
+}
+nav button.selected{background:#347ee8;color:white}
+.small{color:#aebbd0;font-size:14px}
+.example{color:#80c6ff}
+.word{display:flex;justify-content:space-between;gap:10px}
+.answer{display:block;width:100%;text-align:left;background:#263650}
+.correct{background:#16834c}
+.wrong{background:#a93636}
+</style>
 </head>
+
 <body>
-  <header>
-    <h1>🇬🇧 English AI</h1>
-    <p>Ingliz tilini oson o‘rganing</p>
-  </header>
 
-  <nav>
-    <button onclick="showPage('lessons')">📚 Darslar</button>
-    <button onclick="showPage('tests')">📝 Testlar</button>
-    <button onclick="showPage('vocabulary')">📖 Lug‘at</button>
-  </nav>
+<header>
+ <h1>📘 English AI</h1>
+ <p>Ingliz tilini bosqichma-bosqich o‘rganing!</p>
+</header>
 
-  <main>
-    <section id="lessons" class="page">
-      <h2>Grammatika darslari</h2>
-      <button class="lesson" onclick="openLesson('present')">Present Simple →</button>
-      <button class="lesson" onclick="openLesson('tobe')">To be: am / is / are →</button>
-      <button class="lesson" onclick="openLesson('continuous')">Present Continuous →</button>
-      <button class="lesson" onclick="openLesson('past')">Past Simple →</button>
-      <div id="lessonContent"></div>
-    </section>
+<main>
 
-    <section id="tests" class="page hidden">
-      <h2>Testlar</h2>
-      <p>Darsni o‘rganib, bilimlaringizni sinab ko‘ring!</p>
-    </section>
+<!-- HOME -->
+<section id="home" class="page active">
+ <h2>🏠 Bosh sahifa</h2>
+ <div class="card">
+  <h3>Welcome to English AI!</h3>
+  <p>Bu yerda ingliz tilini A1 dan C2 gacha o‘rganishingiz mumkin.</p>
+  <p class="small">Darslar, grammatika, lug‘at va testlar bir joyda.</p>
+ </div>
+ <div class="card">
+  <h3>📚 O‘quv darajalari</h3>
+  <p>A1 • A2 • B1 • B2 • C1 • C2</p>
+  <button onclick="showPage('levels')">Darajalarni ko‘rish</button>
+ </div>
+ <div class="card">
+  <h3>⏰ Ingliz tili zamonlari</h3>
+  <p>12 ta asosiy zamonni o‘rganing.</p>
+  <button onclick="showPage('tenses')">Zamonlarni o‘rganish</button>
+ </div>
+</section>
 
-    <section id="vocabulary" class="page hidden">
-      <h2>Lug‘at</h2>
-      <p>Yangi inglizcha so‘zlarni o‘rganing.</p>
-    </section>
-  </main>
+<!-- LEVELS -->
+<section id="levels" class="page">
+ <h2>🎓 Ingliz tili darajalari</h2>
+ <p class="small">O‘rganmoqchi bo‘lgan darajangizni tanlang.</p>
+ <div class="levels">
+  <button onclick="levelInfo('A1')">A1</button>
+  <button onclick="levelInfo('A2')">A2</button>
+  <button onclick="levelInfo('B1')">B1</button>
+  <button onclick="levelInfo('B2')">B2</button>
+  <button onclick="levelInfo('C1')">C1</button>
+  <button onclick="levelInfo('C2')">C2</button>
+ </div>
+ <div id="levelResult" class="card">
+  <h3>Darajani tanlang</h3>
+  <p class="small">Har bir darajada alohida darslar bo‘ladi.</p>
+ </div>
+</section>
 
-  <script src="app.js"></script>
+<!-- TENSES -->
+<section id="tenses" class="page">
+ <h2>⏰ English Tenses — 12 zamon</h2>
+ <div id="tenseList"></div>
+ <div id="tenseResult" class="card">
+  Zamonni tanlang va uning qoidasini o‘rganing.
+ </div>
+</section>
+
+<!-- GRAMMAR -->
+<section id="grammar" class="page">
+ <h2>📝 Grammar</h2>
+ <div class="card">
+  <h3>To be</h3>
+  <p>Am / Is / Are</p>
+  <p class="example">I am a student.</p>
+  <p>Men o‘quvchiman.</p>
+ </div>
+ <div class="card">
+  <h3>Have got / Has got</h3>
+  <p class="example">I have got a book.</p>
+  <p>Menda kitob bor.</p>
+ </div>
+ <div class="card">
+  <h3>Can / Cannot</h3>
+  <p class="example">I can swim.</p>
+  <p>Men suza olaman.</p>
+ </div>
+ <div class="card">
+  <h3>Articles</h3>
+  <p>A / An / The</p>
+  <p class="example">This is an apple.</p>
+  <p>Bu olma.</p>
+ </div>
+ <div class="card">
+  <h3>Prepositions</h3>
+  <p>In / On / At / Under / Behind</p>
+ </div>
+</section>
+
+<!-- VOCABULARY -->
+<section id="vocabulary" class="page">
+ <h2>📖 Vocabulary — Lug‘at</h2>
+ <input id="searchWord" placeholder="So‘z qidiring..." oninput="searchVocabulary()">
+ <div id="wordList"></div>
+</section>
+
+<!-- TESTS -->
+<section id="tests" class="page">
+ <h2>🧠 English Test</h2>
+ <div class="card">
+  <div id="quizArea"></div>
+  <p id="quizResult"></p>
+  <button onclick="nextQuestion()">Keyingi savol</button>
+  <button onclick="restartQuiz()">Qayta boshlash</button>
+ </div>
+</section>
+
+<!-- AI TEACHER -->
+<section id="teacher" class="page">
+ <h2>🤖 AI Teacher</h2>
+ <div class="card">
+  <h3>Shaxsiy AI o‘qituvchi</h3>
+  <p>Bu bo‘limda AI bilan ingliz tilida suhbatlashish, savollar berish va xatolarni tekshirtirish imkoniyatini qo‘shamiz.</p>
+  <p class="small">AI hozircha ulanmagan. Ishlashi uchun keyinchalik xavfsiz backend va AI API ulash kerak bo‘ladi.</p>
+ </div>
+</section>
+
+</main>
+
+<nav>
+ <button class="selected" onclick="showPage('home',this)">🏠<br>Home</button>
+ <button onclick="showPage('levels',this)">🎓<br>Levels</button>
+ <button onclick="showPage('tenses',this)">⏰<br>Tenses</button>
+ <button onclick="showPage('grammar',this)">📝<br>Grammar</button>
+ <button onclick="showPage('vocabulary',this)">📖<br>Words</button>
+ <button onclick="showPage('tests',this)">🧠<br>Tests</button>
+ <button onclick="showPage('teacher',this)">🤖<br>AI</button>
+</nav>
+
+<script>
+const tg = window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
+
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('selected'));
+ if(btn) btn.classList.add('selected');
+ else {
+  const buttons=[...document.querySelectorAll('nav button')];
+  const names=['home','levels','tenses','grammar','vocabulary','tests','teacher'];
+  buttons[names.indexOf(id)]?.classList.add('selected');
+ }
+ window.scrollTo(0,0);
+}
+
+const levelDescriptions={
+ A1:"Beginner — eng boshlang‘ich daraja. Oddiy so‘zlar, tanishuv va sodda gaplar.",
+ A2:"Elementary — kundalik mavzularda sodda suhbatlar va asosiy grammatika.",
+ B1:"Intermediate — kundalik hayot, sayohat va fikrlarni tushuntirish.",
+ B2:"Upper-Intermediate — murakkabroq matnlar va erkinroq suhbat.",
+ C1:"Advanced — murakkab mavzularni ravon tushunish va ifodalash.",
+ C2:"Proficiency — ingliz tilini juda yuqori darajada tushunish va ishlatish."
+};
+
+function levelInfo(level){
+ document.getElementById('levelResult').innerHTML=
+ `<h3>${level}</h3><p>${levelDescriptions[level]}</p>
+ <p class="small">Bu daraja uchun darslar va mashqlar bosqichma-bosqich qo‘shiladi.</p>`;
+}
+
+const tenses=[
+ ["Present Simple","Doimiy yoki odatiy ish-harakat.","Subject + V1(s/es)","I play football.","Men futbol o‘ynayman."],
+ ["Present Continuous","Hozir sodir bo‘layotgan ish.","Subject + am/is/are + V-ing","I am reading.","Men o‘qiyapman."],
+ ["Present Perfect","Hozirga aloqasi bo‘lgan tugallangan ish.","Subject + have/has + V3","I have finished.","Men tugatdim."],
+ ["Present Perfect Continuous","O‘tmishda boshlanib hozirgacha davom etayotgan ish.","Subject + have/has been + V-ing","I have been studying.","Men o‘qib kelayapman."],
+ ["Past Simple","O‘tmishda tugagan ish.","Subject + V2","I played football.","Men futbol o‘ynadim."],
+ ["Past Continuous","O‘tmishda ma’lum paytda davom etgan ish.","Subject + was/were + V-ing","I was reading.","Men o‘qiyotgan edim."],
+ ["Past Perfect","O‘tmishdagi boshqa ishdan oldin tugagan ish.","Subject + had + V3","I had finished.","Men tugatgan edim."],
+ ["Past Perfect Continuous","O‘tmishdagi bir paytgacha davom etgan ish.","Subject + had been + V-ing","I had been studying.","Men o‘qib kelayotgan edim."],
+ ["Future Simple","Kelajakdagi ish yoki qaror.","Subject + will + V1","I will study.","Men o‘qiyman."],
+ ["Future Continuous","Kelajakdagi ma’lum paytda davom etadigan ish.","Subject + will be + V-ing","I will be reading.","Men o‘qiyotgan bo‘laman."],
+ ["Future Perfect","Kelajakdagi ma’lum paytgacha tugaydigan ish.","Subject + will have + V3","I will have finished.","Men tugatgan bo‘laman."],
+ ["Future Perfect Continuous","Kelajakdagi bir paytgacha davom etib keladigan ish.","Subject + will have been + V-ing","I will have been studying.","Men o‘qib kelayotgan bo‘laman."]
+];
+
+const tenseList=document.getElementById('tenseList');
+tenses.forEach((t,i)=>{
+ const div=document.createElement('div');
+ div.className='card';
+ div.innerHTML=`<button onclick="showTense(${i})">${i+1}. ${t[0]}</button>`;
+ tenseList.appendChild(div);
+});
+
+function showTense(i){
+ const t=tenses[i];
+ document.getElementById('tenseResult').innerHTML=
+ `<h3>${t[0]}</h3>
+ <p>${t[1]}</p>
+ <p><b>Formula:</b> ${t[2]}</p>
+ <p class="example">${t[3]}</p>
+ <p>${t[4]}</p>`;
+}
+
+const words=[
+ ["Ability","Qobiliyat"],["Advice","Maslahat"],["Agree","Rozi bo‘lmoq"],
+ ["Answer","Javob bermoq"],["Beautiful","Chiroyli"],["Believe","Ishonmoq"],
+ ["Careful","Ehtiyotkor"],["Choose","Tanlamoq"],["Collect","To‘plamoq"],
+ ["Compare","Taqqoslamoq"],["Decide","Qaror qilmoq"],["Difficult","Qiyin"],
+ ["Enjoy","Rohatlanmoq"],["Forget","Unutmoq"],["Improve","Yaxshilamoq"],
+ ["Knowledge","Bilim"],["Learn","O‘rganmoq"],["Probably","Ehtimol"],
+ ["Remember","Eslamoq"],["Suggestion","Taklif"],["Understand","Tushunmoq"]
+];
+
+function displayWords(list){
+ const area=document.getElementById('wordList');
+ area.innerHTML='';
+ list.forEach(w=>{
+  const div=document.createElement('div');
+  div.className='card word';
+  div.innerHTML=`<div><b>${w[0]}</b><br><span class="small">${w[1]}</span></div>`;
+  const btn=document.createElement('button');
+  btn.textContent='🔊';
+  btn.onclick=()=>speak(w[0]);
+  div.appendChild(btn);
+  area.appendChild(div);
+ });
+}
+function searchVocabulary(){
+ const q=document.getElementById('searchWord').value.toLowerCase();
+ displayWords(words.filter(w=>w[0].toLowerCase().includes(q)||w[1].toLowerCase().includes(q)));
+}
+function speak(word){
+ if('speechSynthesis' in window){
+  const msg=new SpeechSynthesisUtterance(word);
+  msg.lang='en-US';
+  speechSynthesis.speak(msg);
+ }
+}
+displayWords(words);
+
+const questions=[
+ {q:"I ___ a student.",a:["am","is","are"],correct:0},
+ {q:"She ___ to school every day.",a:["go","goes","going"],correct:1},
+ {q:"They ___ playing football.",a:["is","am","are"],correct:2},
+ {q:"Past Simple of 'go' is...",a:["goed","went","gone"],correct:1},
+ {q:"He ___ speak English.",a:["can","cans","canning"],correct:0}
+];
+
+let current=0,score=0,answered=false;
+
+function renderQuestion(){
+ answered=false;
+ const q=questions[current];
+ document.getElementById('quizArea').innerHTML=
+ `<h3>${current+1}/${questions.length}. ${q.q}</h3>`+
+ q.a.map((a,i)=>`<button class="answer" onclick="checkAnswer(${i},this)">${a}</button>`).join('');
+ document.getElementById('quizResult').textContent='';
+}
+function checkAnswer(i,btn){
+ if(answered)return;
+ answered=true;
+ if(i===questions[current].correct){
+  score++;
+  btn.classList.add('correct');
+  document.getElementById('quizResult').textContent='✅ To‘g‘ri!';
+ }else{
+  btn.classList.add('wrong');
+  document.getElementById('quizResult').textContent='❌ To‘g‘ri javob: '+questions[current].a[questions[current].correct];
+ }
+}
+function nextQuestion(){
+ if(!answered){
+  document.getElementById('quizResult').textContent='Avval javobni tanlang.';
+  return;
+ }
+ current++;
+ if(current>=questions.length){
+  document.getElementById('quizArea').innerHTML='<h3>Test tugadi!</h3>';
+  document.getElementById('quizResult').textContent='Natija: '+score+' / '+questions.length;
+  return;
+ }
+ renderQuestion();
+}
+function restartQuiz(){
+ current=0;score=0;renderQuestion();
+}
+renderQuestion();
+</script>
+
 </body>
 </html>
-
