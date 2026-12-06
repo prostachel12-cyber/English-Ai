@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827"><title>English AI</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header><div class="logo">EA</div><div><h1>English AI</h1><p>Ingliz tilini AI bilan o‘rganing</p></div></header>
+<section class="welcome"><span class="tag">YOUR ENGLISH JOURNEY</span><h2>Salom! 👋</h2><p>Bugun ingliz tilidan yangi bilim o‘rganamiz.</p>
+<label for="level">Ingliz tili darajangiz</label><select id="level"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></section>
+<nav><button class="tab active" data-tab="lessons">Darslar</button><button class="tab" data-tab="words">Lug‘at</button><button class="tab" data-tab="tutor">AI ustoz</button><button class="tab" data-tab="progress">Natija</button></nav>
+<main>
+<section id="lessons" class="panel"><h2>📚 Boshlang‘ich darslar</h2><article class="lesson"><div><b>Present Simple</b><p>Oddiy hozirgi zamon</p></div><span>A1</span></article><article class="lesson"><div><b>To be: am / is / are</b><p>“Bo‘lmoq” fe’li</p></div><span>A1</span></article><article class="lesson"><div><b>Daily routines</b><p>Kundalik ishlar</p></div><span>A1</span></article></section>
+<section id="words" class="panel hidden"><h2>📝 Bugungi lug‘at</h2><div class="word"><b>Learn</b><span>o‘rganmoq</span></div><div class="word"><b>Improve</b><span>yaxshilamoq</span></div><div class="word"><b>Practice</b><span>mashq qilmoq</span></div><div class="word"><b>Knowledge</b><span>bilim</span></div></section>
+<section id="tutor" class="panel hidden"><h2>🤖 AI ustoz</h2><p class="muted">Savolingizni inglizcha yoki o‘zbekcha yozing.</p><div id="chat" class="chat"><div class="bubble bot">Hello! Men sizning ingliz tili ustozingizman. Qanday yordam beray?</div></div><form id="ask"><input id="message" placeholder="Savolingizni yozing..." required><button>Yuborish</button></form></section>
+<section id="progress" class="panel hidden"><h2>🏆 Mening natijam</h2><p>O‘rganilgan so‘zlar</p><strong id="count">0</strong><p class="muted">Mashq qilganingiz sari natijangiz shu yerda ko‘rinadi.</p></section>
+</main><footer>Made with ❤️ for English learners</footer>
+</div><script src="app.js"></script></body></html>
