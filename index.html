@@ -3,343 +3,361 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>English AI</title>
-
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#101522;color:white;
- font-family:Arial,sans-serif;padding-bottom:85px
-}
-header{
- background:#192338;padding:22px 16px;
- border-bottom:1px solid #2d3b55
-}
-header h1{margin:0;color:#65a9ff;font-size:27px}
-header p{color:#b8c4d8;margin-bottom:0}
-main{padding:16px;max-width:700px;margin:auto}
-.page{display:none}
-.page.active{display:block}
-h2{color:#72b5ff}
-.card{
- background:#1b263b;padding:16px;margin:12px 0;
- border-radius:14px;border:1px solid #2c3c58
-}
-button{
- background:#347ee8;color:white;border:0;
- padding:12px 15px;border-radius:10px;
- font-size:15px;cursor:pointer;margin:4px
-}
-button:active{opacity:.8}
-.levels{
- display:grid;grid-template-columns:repeat(3,1fr);gap:10px
-}
-.levels button{margin:0;padding:18px 5px;font-weight:bold}
-input{
- width:100%;padding:14px;border-radius:10px;
- border:1px solid #3c4c68;background:#172238;
- color:white;font-size:16px;margin:8px 0
-}
-nav{
- position:fixed;bottom:0;left:0;width:100%;
- background:#192338;display:flex;overflow-x:auto;
- border-top:1px solid #35445e;padding:8px 3px;
- z-index:10
-}
-nav button{
- flex:1;min-width:65px;font-size:12px;
- padding:10px 5px;background:transparent;color:#c5d4e9
-}
-nav button.selected{background:#347ee8;color:white}
-.small{color:#aebbd0;font-size:14px}
-.example{color:#80c6ff}
-.word{display:flex;justify-content:space-between;gap:10px}
-.answer{display:block;width:100%;text-align:left;background:#263650}
-.correct{background:#16834c}
-.wrong{background:#a93636}
+body{margin:0;background:#f3f7ff;color:#172b4d;font-family:Arial,sans-serif}
+header{background:white;padding:20px;border-bottom:1px solid #e5ecf8}
+header h1{margin:0;color:#2563eb;font-size:25px}
+header p{margin:7px 0 0;color:#718096;font-size:13px}
+main{padding:17px;padding-bottom:90px;max-width:650px;margin:auto}
+h2{font-size:21px}
+.card{background:white;padding:17px;border-radius:17px;margin:12px 0;box-shadow:0 3px 14px #183b6810}
+.hero{background:linear-gradient(130deg,#2563eb,#60a5fa);color:white;padding:23px;border-radius:20px}
+.hero h2{font-size:25px;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+button{border:0;border-radius:12px;padding:13px;background:#2563eb;color:white;font-size:15px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.secondary{background:#eaf1ff;color:#2563eb}
+.full{width:100%;margin-top:10px}
+input,select{width:100%;padding:14px;border:1px solid #dce5f3;border-radius:12px;font-size:15px;background:white;margin:7px 0}
+.option{display:block;width:100%;margin:9px 0;text-align:left;background:#edf3ff;color:#173b75}
+.option.selected{background:#2563eb;color:white}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 2px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #e4eaf4;z-index:5}
+nav button{background:white;color:#64748b;padding:8px 3px;font-size:11px;flex:1}
+nav button.active{color:#2563eb}
+nav span{display:block;font-size:19px;margin-bottom:3px}
+.small{font-size:13px;color:#718096}
+.blue{color:#2563eb}
+.hidden{display:none!important}
+.tag{background:#eaf1ff;color:#2563eb;border-radius:8px;padding:5px 9px;font-size:12px}
+.progress{height:9px;background:#e8eef8;border-radius:10px;overflow:hidden}
+.progress div{height:100%;background:#2563eb;width:0}
+.answer{padding:14px;background:#f0f5ff;border-radius:12px;margin:10px 0}
+footer{text-align:center;color:#94a3b8;font-size:11px;padding:20px}
 </style>
 </head>
-
 <body>
 
 <header>
- <h1>📘 English AI</h1>
- <p>Ingliz tilini bosqichma-bosqich o‘rganing!</p>
+<h1>🌐 English AI</h1>
+<p>Your personal English learning platform</p>
 </header>
 
-<main>
-
-<!-- HOME -->
-<section id="home" class="page active">
- <h2>🏠 Bosh sahifa</h2>
- <div class="card">
-  <h3>Welcome to English AI!</h3>
-  <p>Bu yerda ingliz tilini A1 dan C2 gacha o‘rganishingiz mumkin.</p>
-  <p class="small">Darslar, grammatika, lug‘at va testlar bir joyda.</p>
- </div>
- <div class="card">
-  <h3>📚 O‘quv darajalari</h3>
-  <p>A1 • A2 • B1 • B2 • C1 • C2</p>
-  <button onclick="showPage('levels')">Darajalarni ko‘rish</button>
- </div>
- <div class="card">
-  <h3>⏰ Ingliz tili zamonlari</h3>
-  <p>12 ta asosiy zamonni o‘rganing.</p>
-  <button onclick="showPage('tenses')">Zamonlarni o‘rganish</button>
- </div>
-</section>
-
-<!-- LEVELS -->
-<section id="levels" class="page">
- <h2>🎓 Ingliz tili darajalari</h2>
- <p class="small">O‘rganmoqchi bo‘lgan darajangizni tanlang.</p>
- <div class="levels">
-  <button onclick="levelInfo('A1')">A1</button>
-  <button onclick="levelInfo('A2')">A2</button>
-  <button onclick="levelInfo('B1')">B1</button>
-  <button onclick="levelInfo('B2')">B2</button>
-  <button onclick="levelInfo('C1')">C1</button>
-  <button onclick="levelInfo('C2')">C2</button>
- </div>
- <div id="levelResult" class="card">
-  <h3>Darajani tanlang</h3>
-  <p class="small">Har bir darajada alohida darslar bo‘ladi.</p>
- </div>
-</section>
-
-<!-- TENSES -->
-<section id="tenses" class="page">
- <h2>⏰ English Tenses — 12 zamon</h2>
- <div id="tenseList"></div>
- <div id="tenseResult" class="card">
-  Zamonni tanlang va uning qoidasini o‘rganing.
- </div>
-</section>
-
-<!-- GRAMMAR -->
-<section id="grammar" class="page">
- <h2>📝 Grammar</h2>
- <div class="card">
-  <h3>To be</h3>
-  <p>Am / Is / Are</p>
-  <p class="example">I am a student.</p>
-  <p>Men o‘quvchiman.</p>
- </div>
- <div class="card">
-  <h3>Have got / Has got</h3>
-  <p class="example">I have got a book.</p>
-  <p>Menda kitob bor.</p>
- </div>
- <div class="card">
-  <h3>Can / Cannot</h3>
-  <p class="example">I can swim.</p>
-  <p>Men suza olaman.</p>
- </div>
- <div class="card">
-  <h3>Articles</h3>
-  <p>A / An / The</p>
-  <p class="example">This is an apple.</p>
-  <p>Bu olma.</p>
- </div>
- <div class="card">
-  <h3>Prepositions</h3>
-  <p>In / On / At / Under / Behind</p>
- </div>
-</section>
-
-<!-- VOCABULARY -->
-<section id="vocabulary" class="page">
- <h2>📖 Vocabulary — Lug‘at</h2>
- <input id="searchWord" placeholder="So‘z qidiring..." oninput="searchVocabulary()">
- <div id="wordList"></div>
-</section>
-
-<!-- TESTS -->
-<section id="tests" class="page">
- <h2>🧠 English Test</h2>
- <div class="card">
-  <div id="quizArea"></div>
-  <p id="quizResult"></p>
-  <button onclick="nextQuestion()">Keyingi savol</button>
-  <button onclick="restartQuiz()">Qayta boshlash</button>
- </div>
-</section>
-
-<!-- AI TEACHER -->
-<section id="teacher" class="page">
- <h2>🤖 AI Teacher</h2>
- <div class="card">
-  <h3>Shaxsiy AI o‘qituvchi</h3>
-  <p>Bu bo‘limda AI bilan ingliz tilida suhbatlashish, savollar berish va xatolarni tekshirtirish imkoniyatini qo‘shamiz.</p>
-  <p class="small">AI hozircha ulanmagan. Ishlashi uchun keyinchalik xavfsiz backend va AI API ulash kerak bo‘ladi.</p>
- </div>
-</section>
-
-</main>
+<main id="app"></main>
 
 <nav>
- <button class="selected" onclick="showPage('home',this)">🏠<br>Home</button>
- <button onclick="showPage('levels',this)">🎓<br>Levels</button>
- <button onclick="showPage('tenses',this)">⏰<br>Tenses</button>
- <button onclick="showPage('grammar',this)">📝<br>Grammar</button>
- <button onclick="showPage('vocabulary',this)">📖<br>Words</button>
- <button onclick="showPage('tests',this)">🧠<br>Tests</button>
- <button onclick="showPage('teacher',this)">🤖<br>AI</button>
+<button onclick="page('home')" id="nav-home" class="active"><span>🏠</span>Home</button>
+<button onclick="page('levels')" id="nav-levels"><span>📚</span>Test</button>
+<button onclick="page('grammar')" id="nav-grammar"><span>📖</span>Grammar</button>
+<button onclick="page('vocab')" id="nav-vocab"><span>🔤</span>Words</button>
+<button onclick="page('profile')" id="nav-profile"><span>👤</span>Profile</button>
 </nav>
 
 <script>
-const tg = window.Telegram?.WebApp;
-if(tg){tg.ready();tg.expand();}
+const tg=window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
 
-function showPage(id,btn){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('selected'));
- if(btn) btn.classList.add('selected');
- else {
-  const buttons=[...document.querySelectorAll('nav button')];
-  const names=['home','levels','tenses','grammar','vocabulary','tests','teacher'];
-  buttons[names.indexOf(id)]?.classList.add('selected');
- }
- window.scrollTo(0,0);
-}
-
-const levelDescriptions={
- A1:"Beginner — eng boshlang‘ich daraja. Oddiy so‘zlar, tanishuv va sodda gaplar.",
- A2:"Elementary — kundalik mavzularda sodda suhbatlar va asosiy grammatika.",
- B1:"Intermediate — kundalik hayot, sayohat va fikrlarni tushuntirish.",
- B2:"Upper-Intermediate — murakkabroq matnlar va erkinroq suhbat.",
- C1:"Advanced — murakkab mavzularni ravon tushunish va ifodalash.",
- C2:"Proficiency — ingliz tilini juda yuqori darajada tushunish va ishlatish."
-};
-
-function levelInfo(level){
- document.getElementById('levelResult').innerHTML=
- `<h3>${level}</h3><p>${levelDescriptions[level]}</p>
- <p class="small">Bu daraja uchun darslar va mashqlar bosqichma-bosqich qo‘shiladi.</p>`;
-}
+const app=document.getElementById('app');
+let scores=JSON.parse(localStorage.getItem('englishScores')||'{}');
+let userName=localStorage.getItem('englishName')||'Student';
+let currentLevel='A1',currentQuestions=[],current=0,correct=0,selected=-1;
+let words=[
+['Ability','Qobiliyat','əˈbɪləti'],
+['Achieve','Erishmoq','əˈtʃiːv'],
+['Advice','Maslahat','ədˈvaɪs'],
+['Beautiful','Chiroyli','ˈbjuːtɪfəl'],
+['Believe','Ishonmoq','bɪˈliːv'],
+['Careful','Ehtiyotkor','ˈkeəfəl'],
+['Challenge','Qiyinchilik','ˈtʃælɪndʒ'],
+['Choose','Tanlamoq','tʃuːz'],
+['Decide','Qaror qilmoq','dɪˈsaɪd'],
+['Difficult','Qiyin','ˈdɪfɪkəlt'],
+['Experience','Tajriba','ɪkˈspɪəriəns'],
+['Improve','Yaxshilamoq','ɪmˈpruːv'],
+['Knowledge','Bilim','ˈnɒlɪdʒ'],
+['Remember','Eslamoq','rɪˈmembə'],
+['Suggestion','Taklif','səˈdʒestʃən'],
+['Understand','Tushunmoq','ˌʌndəˈstænd']
+];
 
 const tenses=[
- ["Present Simple","Doimiy yoki odatiy ish-harakat.","Subject + V1(s/es)","I play football.","Men futbol o‘ynayman."],
- ["Present Continuous","Hozir sodir bo‘layotgan ish.","Subject + am/is/are + V-ing","I am reading.","Men o‘qiyapman."],
- ["Present Perfect","Hozirga aloqasi bo‘lgan tugallangan ish.","Subject + have/has + V3","I have finished.","Men tugatdim."],
- ["Present Perfect Continuous","O‘tmishda boshlanib hozirgacha davom etayotgan ish.","Subject + have/has been + V-ing","I have been studying.","Men o‘qib kelayapman."],
- ["Past Simple","O‘tmishda tugagan ish.","Subject + V2","I played football.","Men futbol o‘ynadim."],
- ["Past Continuous","O‘tmishda ma’lum paytda davom etgan ish.","Subject + was/were + V-ing","I was reading.","Men o‘qiyotgan edim."],
- ["Past Perfect","O‘tmishdagi boshqa ishdan oldin tugagan ish.","Subject + had + V3","I had finished.","Men tugatgan edim."],
- ["Past Perfect Continuous","O‘tmishdagi bir paytgacha davom etgan ish.","Subject + had been + V-ing","I had been studying.","Men o‘qib kelayotgan edim."],
- ["Future Simple","Kelajakdagi ish yoki qaror.","Subject + will + V1","I will study.","Men o‘qiyman."],
- ["Future Continuous","Kelajakdagi ma’lum paytda davom etadigan ish.","Subject + will be + V-ing","I will be reading.","Men o‘qiyotgan bo‘laman."],
- ["Future Perfect","Kelajakdagi ma’lum paytgacha tugaydigan ish.","Subject + will have + V3","I will have finished.","Men tugatgan bo‘laman."],
- ["Future Perfect Continuous","Kelajakdagi bir paytgacha davom etib keladigan ish.","Subject + will have been + V-ing","I will have been studying.","Men o‘qib kelayotgan bo‘laman."]
+['Present Simple','I work','Do/Does + V1','I work every day.'],
+['Present Continuous','am/is/are + V-ing','Am/Is/Are + subject + V-ing?','I am studying now.'],
+['Present Perfect','have/has + V3','Have/Has + subject + V3?','I have finished my homework.'],
+['Present Perfect Continuous','have/has been + V-ing','Have/Has + subject + been + V-ing?','I have been studying for two hours.'],
+['Past Simple','V2 / did + V1','Did + subject + V1?','I visited my friend yesterday.'],
+['Past Continuous','was/were + V-ing','Was/Were + subject + V-ing?','I was reading at 8 pm.'],
+['Past Perfect','had + V3','Had + subject + V3?','I had finished before he came.'],
+['Past Perfect Continuous','had been + V-ing','Had + subject + been + V-ing?','I had been working for two hours.'],
+['Future Simple','will + V1','Will + subject + V1?','I will learn English.'],
+['Future Continuous','will be + V-ing','Will + subject + be + V-ing?','I will be studying at 8 pm.'],
+['Future Perfect','will have + V3','Will + subject + have + V3?','I will have finished by Monday.'],
+['Future Perfect Continuous','will have been + V-ing','Will + subject + have been + V-ing?','I will have been working for two hours.']
 ];
 
-const tenseList=document.getElementById('tenseList');
-tenses.forEach((t,i)=>{
- const div=document.createElement('div');
- div.className='card';
- div.innerHTML=`<button onclick="showTense(${i})">${i+1}. ${t[0]}</button>`;
- tenseList.appendChild(div);
-});
+// Har bir daraja uchun 20 ta savol
+const banks={
+A1:[
+['I ___ a student.','am|is|are',0],['She ___ my sister.','am|is|are',1],
+['They ___ football.','plays|play|playing',1],['He ___ to school every day.','go|goes|going',1],
+['I ___ like coffee.','doesn’t|don’t|am not',1],['___ you speak English?','Do|Does|Are',0],
+['There ___ a book on the table.','are|is|am',1],['We ___ happy yesterday.','was|were|are',1],
+['I ___ TV now.','watch|am watching|watches',1],['She has ___ apple.','a|an|the',1],
+['The opposite of big is ___.','small|long|tall',0],['One child, two ___.','childs|children|childes',1],
+['He can ___.','swims|swim|swimming',1],['I ___ at home yesterday.','was|were|am',0],
+['What ___ your name?','are|is|do',1],['My mother ___ cooking now.','am|is|are',1],
+['We ___ English every day.','study|studies|studying',0],['___ is your bag?','Where|Who|When',0],
+['I have two ___.','brother|brothers|brotheres',1],['She ___ got a cat.','have|has|having',1]
+],
+A2:[
+['I ___ to London last year.','go|went|gone',1],['She has ___ her work.','finish|finished|finishing',1],
+['If it rains, I ___ home.','stay|will stay|stayed',1],['He is ___ than me.','tall|taller|tallest',1],
+['You ___ smoke here.','mustn’t|don’t have|could',0],['I have lived here ___ 2020.','for|since|during',1],
+['They ___ playing when I arrived.','was|were|are',1],['There isn’t ___ milk.','some|any|many',1],
+['How ___ books do you have?','much|many|any',1],['She ___ to music every evening.','listen|listens|listening',1],
+['I am interested ___ art.','on|in|at',1],['We ___ visit our uncle tomorrow.','are going to|was|did',0],
+['He didn’t ___ breakfast.','ate|eating|eat',2],['This is the ___ film.','good|better|best',2],
+['You ___ study more.','should|would|did',0],['I have never ___ sushi.','eat|eaten|ate',1],
+['She was born ___ May.','at|in|on',1],['They have been waiting ___ two hours.','since|for|from',1],
+['I enjoy ___ books.','read|reading|to read',1],['The train ___ at 9.','leave|leaves|leaving',1]
+],
+B1:[
+['If I had time, I ___ travel.','will|would|am',1],['She said she ___ tired.','is|was|be',1],
+['The house ___ in 1990.','built|was built|is build',1],['I wish I ___ taller.','am|were|will',1],
+['He asked me where I ___.','live|lived|living',1],['By the time we arrived, they ___.','left|had left|leave',1],
+['You ___ have told me earlier.','should|must|can',0],['Despite ___ tired, he continued.','be|being|was',1],
+['I look forward to ___ you.','see|seeing|saw',1],['This is the person ___ helped me.','which|who|where',1],
+['She has worked here ___ five years.','since|for|at',1],['I’m not used to ___ early.','wake|waking|woke',1],
+['Unless you hurry, you ___ late.','are|will be|were',1],['He denied ___ the money.','take|taking|to take',1],
+['The exam was ___ difficult than expected.','much|more|most',1],['I would rather ___ at home.','stay|staying|stayed',0],
+['The results ___ tomorrow.','announce|will be announced|announced',1],['She suggested ___ a taxi.','take|taking|to take',1],
+['I have difficulty ___ this.','understand|understanding|understood',1],['He speaks as if he ___ everything.','knows|knew|know',1]
+],
+B2:[
+['Had I known, I ___ helped.','would have|will have|had',0],['No sooner had he arrived ___ it rained.','when|than|then',1],
+['The proposal needs ___.','to revise|revising|revise',1],['She is believed ___ abroad.','to live|living|live',0],
+['I’d rather you ___ now.','leave|left|will leave',1],['Not only ___ late, but he forgot the key.','he was|was he|he is',1],
+['The more you practise, ___ you become.','better|the better|best',1],['Were I you, I ___ apologise.','will|would|shall',1],
+['He admitted ___ a mistake.','make|making|to make',1],['The report, ___ yesterday, is ready.','completing|completed|complete',1],
+['I regret ___ you that the event is cancelled.','inform|to inform|informing',1],['She acted as though she ___ the owner.','is|were|will be',1],
+['Little ___ that this would happen.','I knew|did I know|I know',1],['It’s high time we ___ home.','go|went|will go',1],
+['The issue is worth ___.','discuss|discussing|to discuss',1],['He is used to ___ under pressure.','work|working|worked',1],
+['The task was too difficult ___ alone.','to complete|completing|complete',0],['I’d prefer ___ by email.','contact|to be contacted|contacting',1],
+['Scarcely had she left ___ the phone rang.','than|when|then',1],['He succeeded ___ hard.','because|by working|although',1]
+],
+C1:[
+['Were it not for your help, I ___ failed.','would have|will|had',0],['The findings are consistent ___ earlier research.','to|with|at',1],
+['He spoke in a manner ___ suggested confidence.','that|who|where',0],['Not until later ___ the truth.','we discovered|did we discover|we discover',1],
+['I would sooner you ___ mention it.','didn’t|don’t|won’t',0],['The policy is aimed at ___ inequality.','reduce|reducing|reduced',1],
+['So compelling ___ the argument that everyone agreed.','was|were|is',0],['She took issue ___ the conclusion.','with|to|at',0],
+['The plan, ambitious ___ it was, succeeded.','although|as|because',1],['He is by no means ___ inexperienced.','anything|somewhat|slightly',0],
+['The matter warrants ___ consideration.','further|farther|furthest',0],['I can’t help ___ that something is wrong.','think|thinking|to think',1],
+['The evidence falls short ___ proving the claim.','from|of|to',1],['Rarely ___ such dedication.','we see|do we see|we saw',1],
+['She was on the verge ___ tears.','of|to|at',0],['His explanation was anything but ___.','convincing|convince|convinced',0],
+['The decision is contingent ___ approval.','to|on|at',1],['He made a point ___ the risks.','of mentioning|mention|to mentioning',0],
+['I object to ___ treated unfairly.','be|being|been',1],['The outcome remains ___ question.','under|in|at',1]
+],
+C2:[
+['So intricate ___ the design that it defied analysis.','was|were|is',0],['The proposal was rejected, ___ its merits.','notwithstanding|although|because',0],
+['He spoke with such conviction ___ nobody questioned him.','which|that|as',1],['Little ___ how significant the discovery was.','they realised|did they realise|they realise',1],
+['The argument is predicated ___ a false assumption.','on|at|with',0],['She has an uncanny knack ___ details.','for noticing|to notice|notice',0],
+['The evidence is far from ___.','conclusive|conclude|concluded',0],['The two accounts are mutually ___.','exclusive|exclusively|exclude',0],
+['He was loath ___ his position.','to relinquish|relinquishing|relinquish',0],['The result was ___ with expectations.','at odds|in odds|on odds',0],
+['Were the circumstances ___, I might agree.','otherwise|other|another',0],['The issue is not so much cost ___ feasibility.','than|as|but',1],
+['His remarks were open ___ interpretation.','for|to|with',1],['She remained composed, ___ the provocation.','despite|whereas|unless',0],
+['The claim does not bear ___ scrutiny.','under|up to|on',1],['He was tacitly ___ to proceed.','given|granted|permitted',1],
+['The decision was made ___ consultation.','without|unless|despite',0],['Such conduct is wholly ___.','untenable|unattainable|unobtainable',0],
+['The results lend ___ to the hypothesis.','support|supporting|supported',0],['The two concepts are not ___ synonymous.','necessarily|necessarily to|necessity',0]
+]
+};
 
-function showTense(i){
- const t=tenses[i];
- document.getElementById('tenseResult').innerHTML=
- `<h3>${t[0]}</h3>
- <p>${t[1]}</p>
- <p><b>Formula:</b> ${t[2]}</p>
- <p class="example">${t[3]}</p>
- <p>${t[4]}</p>`;
+function page(name){
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+document.getElementById('nav-'+name)?.classList.add('active');
+if(name==='home')home();
+if(name==='levels')levels();
+if(name==='grammar')grammar();
+if(name==='vocab')vocab();
+if(name==='profile')profile();
 }
 
-const words=[
- ["Ability","Qobiliyat"],["Advice","Maslahat"],["Agree","Rozi bo‘lmoq"],
- ["Answer","Javob bermoq"],["Beautiful","Chiroyli"],["Believe","Ishonmoq"],
- ["Careful","Ehtiyotkor"],["Choose","Tanlamoq"],["Collect","To‘plamoq"],
- ["Compare","Taqqoslamoq"],["Decide","Qaror qilmoq"],["Difficult","Qiyin"],
- ["Enjoy","Rohatlanmoq"],["Forget","Unutmoq"],["Improve","Yaxshilamoq"],
- ["Knowledge","Bilim"],["Learn","O‘rganmoq"],["Probably","Ehtimol"],
- ["Remember","Eslamoq"],["Suggestion","Taklif"],["Understand","Tushunmoq"]
+function home(){
+app.innerHTML=`
+<div class="hero">
+<h2>Welcome, ${escapeHTML(userName)}! 👋</h2>
+<p>Bugun ingliz tilini o‘rganishga tayyormisiz?</p>
+<button class="secondary" onclick="page('levels')">Start learning →</button>
+</div>
+<h2>📚 Learning center</h2>
+<div class="grid">
+<div class="card" onclick="page('levels')">🎯<h3>Level tests</h3><p class="small">A1 – C2</p></div>
+<div class="card" onclick="page('grammar')">📖<h3>Grammar</h3><p class="small">12 tenses</p></div>
+<div class="card" onclick="page('vocab')">🔤<h3>Vocabulary</h3><p class="small">New words</p></div>
+<div class="card" onclick="page('profile')">🏆<h3>My progress</h3><p class="small">Test results</p></div>
+</div>
+<div class="card"><h3>💡 Daily tip</h3><p>Har kuni kamida 10 ta yangi inglizcha so‘z o‘rganing va ular bilan gap tuzing.</p></div>
+<footer>English AI • Learn every day</footer>`;
+}
+
+function levels(){
+app.innerHTML=`<h2>🎯 Choose your level</h2>
+<p class="small">Har bir darajada 20 ta savol mavjud.</p>
+<div class="grid">${Object.keys(banks).map(l=>`
+<div class="card">
+<h2 class="blue">${l}</h2>
+<p class="small">${l==='A1'?'Beginner':l==='A2'?'Elementary':l==='B1'?'Intermediate':l==='B2'?'Upper Intermediate':l==='C1'?'Advanced':'Proficiency'}</p>
+<p>20 questions</p>
+${scores[l]!==undefined?`<span class="tag">Best: ${scores[l]}%</span>`:''}
+<button class="full" onclick="startTest('${l}')">Start test</button>
+</div>`).join('')}</div>`;
+}
+
+function startTest(level){
+currentLevel=level;
+currentQuestions=banks[level].map(q=>({q:q[0],opts:q[1].split('|'),a:q[2]}));
+current=0;correct=0;selected=-1;
+showQuestion();
+}
+
+function showQuestion(){
+let q=currentQuestions[current];
+app.innerHTML=`
+<div class="card">
+<p class="blue"><b>${currentLevel} TEST</b></p>
+<div class="progress"><div style="width:${current/20*100}%"></div></div>
+<p class="small">Question ${current+1} of 20</p>
+<h2>${q.q}</h2>
+${q.opts.map((o,i)=>`<button class="option ${selected===i?'selected':''}" onclick="choose(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}
+<button class="full" onclick="nextQuestion()" ${selected===-1?'disabled':''}>${current===19?'Finish test':'Next question →'}</button>
+<button class="secondary full" onclick="levels()">Exit test</button>
+</div>`;
+}
+
+function choose(i){selected=i;showQuestion();}
+
+function nextQuestion(){
+if(selected===-1)return;
+if(selected===currentQuestions[current].a)correct++;
+current++;
+selected=-1;
+if(current>=20){finishTest();return;}
+showQuestion();
+}
+
+function finishTest(){
+let percent=Math.round(correct/20*100);
+scores[currentLevel]=Math.max(scores[currentLevel]||0,percent);
+localStorage.setItem('englishScores',JSON.stringify(scores));
+app.innerHTML=`
+<div class="card" style="text-align:center">
+<h1>🏆 Test completed!</h1>
+<h2 class="blue">${currentLevel}</h2>
+<h1 style="font-size:50px;color:#2563eb">${percent}%</h1>
+<p>You answered ${correct} of 20 questions correctly.</p>
+<div class="progress"><div style="width:${percent}%"></div></div>
+<p>${percent>=90?'Excellent! Ajoyib natija!':percent>=70?'Very good! Yaxshi natija!':percent>=50?'Good effort! Yana mashq qiling.':'Keep practising! Ko‘proq mashq qiling.'}</p>
+<button class="full" onclick="levels()">All levels</button>
+<button class="secondary full" onclick="startTest(currentLevel)">Try again</button>
+</div>`;
+}
+
+function grammar(){
+app.innerHTML=`<h2>📖 English Grammar</h2>
+<p class="small">12 ta ingliz tili zamonini o‘rganing.</p>
+${tenses.map((t,i)=>`
+<div class="card">
+<span class="tag">${i+1}/12</span>
+<h3>${t[0]}</h3>
+<p><b>Formula:</b> ${t[1]}</p>
+<p><b>Question:</b> ${t[2]}</p>
+<div class="answer">Example: ${t[3]}</div>
+<button class="secondary full" onclick="explain(${i})">More information</button>
+</div>`).join('')}`;
+}
+
+function explain(i){
+const extra=[
+'Positive: I work. Negative: I do not work. Question: Do I work?',
+'Positive: She is reading. Negative: She is not reading. Question: Is she reading?',
+'Positive: I have finished. Negative: I have not finished. Question: Have I finished?',
+'Positive: He has been working. Negative: He has not been working. Question: Has he been working?',
+'Positive: I went. Negative: I did not go. Question: Did I go?',
+'Positive: They were playing. Negative: They were not playing. Question: Were they playing?',
+'Positive: She had left. Negative: She had not left. Question: Had she left?',
+'Positive: I had been studying. Negative: I had not been studying. Question: Had I been studying?',
+'Positive: I will go. Negative: I will not go. Question: Will I go?',
+'Positive: I will be working. Negative: I will not be working. Question: Will I be working?',
+'Positive: I will have finished. Negative: I will not have finished. Question: Will I have finished?',
+'Positive: I will have been studying. Negative: I will not have been studying. Question: Will I have been studying?'
 ];
-
-function displayWords(list){
- const area=document.getElementById('wordList');
- area.innerHTML='';
- list.forEach(w=>{
-  const div=document.createElement('div');
-  div.className='card word';
-  div.innerHTML=`<div><b>${w[0]}</b><br><span class="small">${w[1]}</span></div>`;
-  const btn=document.createElement('button');
-  btn.textContent='🔊';
-  btn.onclick=()=>speak(w[0]);
-  div.appendChild(btn);
-  area.appendChild(div);
- });
+alert(tenses[i][0]+'\n\n'+extra[i]+'\n\nV1 = verbning birinchi shakli\nV2 = verbning ikkinchi shakli\nV3 = verbning uchinchi shakli\nV-ing = verb + ing');
 }
-function searchVocabulary(){
- const q=document.getElementById('searchWord').value.toLowerCase();
- displayWords(words.filter(w=>w[0].toLowerCase().includes(q)||w[1].toLowerCase().includes(q)));
+
+function vocab(){
+app.innerHTML=`
+<h2>🔤 Vocabulary</h2>
+<input id="searchWord" placeholder="Search a word..." oninput="searchWords()">
+<div id="wordList">${wordHTML(words)}</div>`;
+}
+
+function wordHTML(list){
+return list.length?list.map(w=>`
+<div class="card">
+<h3 class="blue">${w[0]}</h3>
+<p>${w[1]}</p>
+<p class="small">Transcription: /${w[2]}/</p>
+<button class="secondary" onclick="speak('${w[0]}')">🔊 Listen</button>
+</div>`).join(''):'<p>So‘z topilmadi.</p>';
+}
+function searchWords(){
+let s=document.getElementById('searchWord').value.toLowerCase();
+document.getElementById('wordList').innerHTML=wordHTML(words.filter(w=>w.join(' ').toLowerCase().includes(s)));
 }
 function speak(word){
- if('speechSynthesis' in window){
-  const msg=new SpeechSynthesisUtterance(word);
-  msg.lang='en-US';
-  speechSynthesis.speak(msg);
- }
+if('speechSynthesis' in window){
+let u=new SpeechSynthesisUtterance(word);
+u.lang='en-US';speechSynthesis.speak(u);
+}else alert('Audio is not supported on this device.');
 }
-displayWords(words);
 
-const questions=[
- {q:"I ___ a student.",a:["am","is","are"],correct:0},
- {q:"She ___ to school every day.",a:["go","goes","going"],correct:1},
- {q:"They ___ playing football.",a:["is","am","are"],correct:2},
- {q:"Past Simple of 'go' is...",a:["goed","went","gone"],correct:1},
- {q:"He ___ speak English.",a:["can","cans","canning"],correct:0}
-];
-
-let current=0,score=0,answered=false;
-
-function renderQuestion(){
- answered=false;
- const q=questions[current];
- document.getElementById('quizArea').innerHTML=
- `<h3>${current+1}/${questions.length}. ${q.q}</h3>`+
- q.a.map((a,i)=>`<button class="answer" onclick="checkAnswer(${i},this)">${a}</button>`).join('');
- document.getElementById('quizResult').textContent='';
+function profile(){
+let total=Object.keys(scores).length;
+let average=total?Math.round(Object.values(scores).reduce((a,b)=>a+b,0)/total):0;
+app.innerHTML=`
+<h2>👤 My Profile</h2>
+<div class="card">
+<h2>Welcome, ${escapeHTML(userName)}</h2>
+<p class="small">English AI student</p>
+<input id="nameInput" placeholder="Your name" value="${escapeAttr(userName)}">
+<button class="full" onclick="saveName()">Save profile</button>
+</div>
+<div class="grid">
+<div class="card"><h2 class="blue">${total}/6</h2><p class="small">Levels tested</p></div>
+<div class="card"><h2 class="blue">${average}%</h2><p class="small">Average score</p></div>
+</div>
+<h3>🏆 Test results</h3>
+${Object.keys(banks).map(l=>`<div class="card">${l} <b style="float:right">${scores[l]===undefined?'Not tested':scores[l]+'%'}</b></div>`).join('')}
+<button class="secondary full" onclick="resetScores()">Reset test results</button>`;
 }
-function checkAnswer(i,btn){
- if(answered)return;
- answered=true;
- if(i===questions[current].correct){
-  score++;
-  btn.classList.add('correct');
-  document.getElementById('quizResult').textContent='✅ To‘g‘ri!';
- }else{
-  btn.classList.add('wrong');
-  document.getElementById('quizResult').textContent='❌ To‘g‘ri javob: '+questions[current].a[questions[current].correct];
- }
+function saveName(){
+let v=document.getElementById('nameInput').value.trim();
+if(!v)return alert('Enter your name.');
+userName=v;localStorage.setItem('englishName',v);profile();
 }
-function nextQuestion(){
- if(!answered){
-  document.getElementById('quizResult').textContent='Avval javobni tanlang.';
-  return;
- }
- current++;
- if(current>=questions.length){
-  document.getElementById('quizArea').innerHTML='<h3>Test tugadi!</h3>';
-  document.getElementById('quizResult').textContent='Natija: '+score+' / '+questions.length;
-  return;
- }
- renderQuestion();
+function resetScores(){
+if(confirm('Reset all test results?')){
+scores={};localStorage.setItem('englishScores','{}');profile();
 }
-function restartQuiz(){
- current=0;score=0;renderQuestion();
 }
-renderQuestion();
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function escapeAttr(s){return escapeHTML(s);}
+home();
 </script>
-
 </body>
 </html>
