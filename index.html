@@ -3,265 +3,414 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>English AI — Premium Learning</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1769df">
+<title>English AI Premium</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--blue:#2878e8;--light:#edf5ff;--text:#17243a;--muted:#718096;--white:#fff}
+:root{--blue:#1769df;--blue2:#438df5;--pale:#eaf3ff;--bg:#f4f7fc;--ink:#182b49;--muted:#71809a;--white:#fff;--line:#e6edf7;--green:#159b70;--shadow:0 8px 28px #244b7910}
 *{box-sizing:border-box}
-body{margin:0;background:#f5f8fd;color:var(--text);font-family:Arial,sans-serif;padding-bottom:90px}
-header{background:white;padding:18px 17px;position:sticky;top:0;z-index:5;border-bottom:1px solid #e5edf7}
-header h1{font-size:23px;color:var(--blue);margin:0}
-header p{font-size:11px;color:var(--muted);margin:5px 0 0}
-main{max-width:750px;margin:auto;padding:16px}
-.hero{background:linear-gradient(130deg,#2878e8,#64a5ff);color:white;padding:24px;border-radius:22px;margin-bottom:17px}
-.hero h2{font-size:23px;margin:0 0 9px}
-.hero p{line-height:1.5;margin:0}
-.card{background:white;border-radius:17px;padding:17px;margin:12px 0;box-shadow:0 4px 15px #183b6810}
-.card h3{margin:7px 0 9px}
-.small{font-size:13px;color:var(--muted);line-height:1.6}
-.tag{display:inline-block;background:#eaf3ff;color:var(--blue);padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold}
-button,select,input{font:inherit}
-button{border:0;border-radius:12px;background:var(--blue);color:white;padding:12px 15px;font-weight:bold;cursor:pointer}
-button.secondary{background:#eaf3ff;color:var(--blue)}
-button:disabled{opacity:.5}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e5edf7;display:flex;overflow-x:auto;z-index:10;padding:8px 3px}
-nav button{background:white;color:#65748b;border-radius:10px;padding:9px 10px;min-width:65px;font-size:11px;flex:1}
-nav button.active{background:#eaf3ff;color:var(--blue)}
-input,select{width:100%;padding:12px;border:1px solid #dce6f3;border-radius:11px;margin:7px 0;background:white;color:var(--text)}
-.lesson{cursor:pointer}
-.lesson:active{transform:scale(.99)}
-.example{background:#f1f6ff;padding:12px;border-radius:11px;margin:8px 0;line-height:1.6}
-.answer{display:block;width:100%;text-align:left;background:#f1f6ff;color:var(--text);margin:8px 0}
-.answer.selected{background:#2878e8;color:white}
-.progress{height:9px;background:#e8eef7;border-radius:20px;overflow:hidden}
-.progress div{height:100%;background:var(--blue)}
-.hidden{display:none}
-@media(max-width:390px){.grid{grid-template-columns:1fr}main{padding:12px}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;padding-bottom:88px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(15px);border-bottom:1px solid var(--line);padding:13px 17px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#1769df,#75b2ff);display:grid;place-items:center;color:white;font-size:20px;box-shadow:0 5px 13px #1769df40}
+.brand h1{font-size:18px;margin:0;color:var(--blue);letter-spacing:-.5px}
+.brand small{font-size:9px;color:var(--muted);letter-spacing:1.5px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--pale);color:var(--blue);font-weight:bold;border:0}
+main{max-width:820px;margin:auto;padding:17px}
+.hero{background:linear-gradient(125deg,#1459c7,#438ef5 65%,#78b5ff);color:white;padding:24px;border-radius:23px;position:relative;overflow:hidden;box-shadow:0 12px 27px #1769df27}
+.hero:after{content:"A+";position:absolute;right:13px;bottom:-28px;font-size:112px;font-weight:900;color:#ffffff16}
+.hero h2{font-size:25px;margin:0 0 9px;position:relative;z-index:1}
+.hero p{font-size:13px;line-height:1.6;max-width:85%;margin:0;position:relative;z-index:1}
+.hero button{margin-top:18px;background:white;color:var(--blue);padding:12px 17px;border-radius:12px;font-weight:700;position:relative;z-index:1}
+.section-title{font-size:19px;margin:23px 0 12px}
+.muted{color:var(--muted);font-size:13px;line-height:1.65}
+.card{background:white;border:1px solid #edf1f7;border-radius:18px;padding:16px;margin:11px 0;box-shadow:var(--shadow)}
+.card h3{font-size:16px;margin:7px 0}
+.card p{line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;min-height:112px;cursor:pointer;box-shadow:var(--shadow)}
+.tile .emoji{font-size:24px}
+.tile h3{font-size:14px;margin:9px 0 4px}
+.tile p{font-size:11px;color:var(--muted);margin:0}
+.primary,.secondary,.danger{border:0;border-radius:12px;padding:12px 15px;font-weight:700}
+.primary{background:var(--blue);color:white}
+.secondary{background:var(--pale);color:var(--blue)}
+.danger{background:#fff0f0;color:#c34b4b}
+button:disabled{opacity:.45}
+.tag{display:inline-block;padding:5px 9px;background:var(--pale);color:var(--blue);border-radius:20px;font-size:10px;font-weight:700}
+input,select,textarea{width:100%;border:1px solid #dce5f1;background:white;padding:12px;border-radius:12px;margin:7px 0;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+.progress{height:8px;background:#eaf0f8;border-radius:10px;overflow:hidden}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#75b5ff);border-radius:10px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;justify-content:space-around;background:#ffffffed;backdrop-filter:blur(15px);border-top:1px solid var(--line);padding:7px 2px calc(7px + env(safe-area-inset-bottom))}
+nav button{background:transparent;color:#71809a;border:0;font-size:10px;min-width:0;flex:1;padding:6px 1px;border-radius:10px}
+nav button span{display:block;font-size:19px;margin-bottom:4px}
+nav button.active{color:var(--blue);background:var(--pale);font-weight:bold}
+.lesson-row{display:flex;align-items:center;gap:12px;cursor:pointer}
+.lesson-number{width:38px;height:38px;border-radius:12px;background:var(--pale);color:var(--blue);display:grid;place-items:center;font-weight:bold;flex-shrink:0}
+.lesson-row h3{margin:0 0 5px;font-size:14px}
+.lesson-row p{margin:0;font-size:11px;color:var(--muted)}
+.example{background:#f1f6ff;padding:13px;border-radius:12px;margin:10px 0;line-height:1.7}
+.formula{font-family:monospace;font-size:13px;background:#edf4ff;color:#1659b5;padding:12px;border-radius:10px;overflow-wrap:anywhere}
+.word{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.word h3{margin:0 0 4px}
+.word p{margin:0}
+.icon-btn{border:0;background:var(--pale);color:var(--blue);padding:9px;border-radius:10px}
+.option{display:block;text-align:left;width:100%;background:#f1f6ff;color:var(--ink);margin:8px 0;border:1px solid transparent}
+.option.chosen{background:#dceaff;border-color:var(--blue)}
+.option.correct{background:#e2f7ef;border-color:var(--green)}
+.option.wrong{background:#fff0f0;border-color:#df6565}
+.hide{display:none}
+footer{text-align:center;color:#9ba8b9;font-size:10px;padding:20px}
+@media(max-width:390px){main{padding:12px}.grid{gap:8px}.hero{padding:19px}.hero h2{font-size:22px}}
 </style>
 </head>
 <body>
 <header>
-<h1>📘 English AI</h1>
-<p>PREMIUM ENGLISH LEARNING PLATFORM</p>
+ <div class="brand"><div class="logo">✦</div><div><h1>English AI</h1><small>PREMIUM LEARNING</small></div></div>
+ <button class="avatar" onclick="go('profile')" id="avatar">S</button>
 </header>
 <main id="app"></main>
 <nav id="nav">
-<button class="active" data-page="home">🏠<br>Home</button>
-<button data-page="grammar">📚<br>Grammar</button>
-<button data-page="lessons">🎓<br>Darslar</button>
-<button data-page="words">🔤<br>Lug‘at</button>
-<button data-page="test">📝<br>Test</button>
-<button data-page="profile">👤<br>Profil</button>
+ <button data-page="home" class="active"><span>⌂</span>Home</button>
+ <button data-page="lessons"><span>▤</span>Darslar</button>
+ <button data-page="grammar"><span>◈</span>Grammar</button>
+ <button data-page="words"><span>Aa</span>Lug‘at</button>
+ <button data-page="test"><span>✓</span>Test</button>
+ <button data-page="profile"><span>◎</span>Profil</button>
 </nav>
+<footer>ENGLISH AI · LEARN EVERY DAY</footer>
+
 <script>
 const tg=window.Telegram?.WebApp;
 if(tg){tg.ready();tg.expand();}
 
 const app=document.getElementById('app');
-let currentPage='home';
-let learned=JSON.parse(localStorage.getItem('ea_learned')||'[]');
-let favorites=JSON.parse(localStorage.getItem('ea_favorites')||'[]');
-let scores=JSON.parse(localStorage.getItem('ea_scores')||'{}');
-let username=localStorage.getItem('ea_name')||'Student';
+const store={
+get(k,d){try{return JSON.parse(localStorage.getItem('eai_'+k))??d}catch(e){return d}},
+set(k,v){localStorage.setItem('eai_'+k,JSON.stringify(v))}
+};
+let user=store.get('user','Student');
+let completed=store.get('completed',[]);
+let favorites=store.get('favorites',[]);
+let scores=store.get('scores',{});
+let pageName='home';
+let testState=null;
 
-function save(){
-localStorage.setItem('ea_learned',JSON.stringify(learned));
-localStorage.setItem('ea_favorites',JSON.stringify(favorites));
-localStorage.setItem('ea_scores',JSON.stringify(scores));
-}
-function go(page){
-currentPage=page;
-document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
-({home,grammar,lessons,words,test,profile}[page]||home)();
+const levels=['A1','A2','B1','B2','C1','C2'];
+const curricula={
+A1:['Alphabet and spelling','Personal pronouns','Verb to be','Articles a/an/the','This, that, these, those','Singular and plural nouns','Possessive adjectives','Have got / Has got','There is / There are','Prepositions of place','Present Simple: positive','Present Simple: negative','Present Simple: questions','Adverbs of frequency','Can and cannot','Present Continuous','Present Simple vs Continuous','Imperatives','Was and were','Past Simple introduction'],
+A2:['Countable and uncountable nouns','Some and any','Much, many and a lot of','Comparatives','Superlatives','Past Simple regular verbs','Past Simple irregular verbs','Past questions and negatives','Past Continuous','Future with going to','Will and won’t','Present Perfect introduction','Ever, never, just, already, yet','Should and shouldn’t','Must and have to','Adverbs of manner','Infinitive and gerund','Object pronouns','Possessive pronouns','First conditional'],
+B1:['Present Perfect vs Past Simple','Present Perfect Continuous','Past Perfect','Past Continuous vs Past Simple','Future forms','Zero conditional','First conditional','Second conditional','Passive voice introduction','Reported speech introduction','Relative clauses','Defining relative clauses','Gerunds and infinitives','Modal verbs of deduction','Modal verbs of obligation','Used to','Question tags','Phrasal verbs','Articles in context','Linking words'],
+B2:['All present tenses review','All past tenses review','Future Continuous','Future Perfect','Future Perfect Continuous','Past Perfect Continuous','Third conditional','Mixed conditionals','Wish and if only','Passive structures','Causative have','Reported speech','Advanced relative clauses','Participle clauses','Modal perfect forms','Inversion introduction','Cleft sentences','Advanced articles','Complex gerunds','Discourse markers'],
+C1:['Advanced tense choices','Future in the past','Advanced passive forms','Inversion after negative adverbials','Mixed and advanced conditionals','Subjunctive structures','Advanced reported speech','Reduced relative clauses','Participle clauses','Cleft and pseudo-cleft sentences','Ellipsis and substitution','Advanced modal meanings','Hedging and stance','Nominalisation','Complex noun phrases','Advanced linking devices','Fronting and emphasis','Advanced verb patterns','Register and formality','Complex sentence structures'],
+C2:['Nuanced tense and aspect','Advanced modality and stance','Complex inversion patterns','Advanced subjunctive use','Ellipsis in complex discourse','Advanced cleft structures','Information packaging','Sophisticated conditionals','Advanced passive and causative','Complex reporting structures','Discourse cohesion','Register shifts','Idiomatic verb patterns','Advanced nominalisation','Complex participle clauses','Pragmatic language choices','Emphasis and rhetorical devices','Advanced academic grammar','Stylistic sentence variation','Grammar mastery review']
+};
+
+const lessonDetails={
+'Verb to be':{explain:'To be fe’li kim yoki nima ekanini, holatni va joylashuvni bildiradi. Hozirgi zamonda am, is, are shakllari mavjud.',formula:'I am · He/She/It is · You/We/They are',examples:['I am a student. — Men o‘quvchiman.','She is happy. — U xursand.','They are at home. — Ular uyda.'],tip:'Inkor: am not / is not / are not. Savol: Am / Is / Are + ega?'},
+'Present Simple: positive':{explain:'Present Simple odatlar, muntazam ishlar, jadval va umumiy haqiqatlar uchun ishlatiladi.',formula:'I/You/We/They + V1\\nHe/She/It + V1(s/es)',examples:['I study English every day. — Men har kuni ingliz tili o‘rganaman.','He works at a bank. — U bankda ishlaydi.','Water boils at 100°C. — Suv 100°C da qaynaydi.'],tip:'He, she, it bilan fe’lga odatda -s yoki -es qo‘shiladi.'},
+'Present Simple: negative':{explain:'Present Simple inkor gapida do not yoki does not ishlatiladi. Does ishlatilganda asosiy fe’l birinchi shaklda qoladi.',formula:'I/You/We/They + do not + V1\\nHe/She/It + does not + V1',examples:['I do not drink coffee. — Men qahva ichmayman.','She does not work here. — U bu yerda ishlamaydi.'],tip:'She doesn’t likes emas, She doesn’t like.'},
+'Present Simple: questions':{explain:'Oddiy hozirgi zamonda savol tuzish uchun Do yoki Does gap boshiga qo‘yiladi.',formula:'Do + I/you/we/they + V1?\\nDoes + he/she/it + V1?',examples:['Do you speak English? — Inglizcha gapirasizmi?','Does he play football? — U futbol o‘ynaydimi?'],tip:'Does dan keyin fe’lga -s qo‘shilmaydi.'},
+'Present Continuous':{explain:'Ayni paytda sodir bo‘layotgan ishlar, vaqtinchalik vaziyatlar va o‘zgarayotgan jarayonlar uchun ishlatiladi.',formula:'Subject + am/is/are + V-ing',examples:['I am reading now. — Men hozir o‘qiyapman.','They are playing football. — Ular futbol o‘ynashyapti.'],tip:'Now, right now, at the moment kabi so‘zlar ko‘p uchraydi.'},
+'Past Simple introduction':{explain:'Past Simple o‘tmishda sodir bo‘lib tugagan ish-harakatlar uchun ishlatiladi.',formula:'Positive: Subject + V2\\nNegative: Subject + did not + V1\\nQuestion: Did + subject + V1?',examples:['I visited my friend yesterday. — Kecha do‘stimnikiga bordim.','She did not go. — U bormadi.'],tip:'Did dan keyin fe’lning birinchi shakli ishlatiladi.'}
+};
+
+const tenses=[
+['Present Simple','Odatlar, muntazam ishlar, umumiy haqiqatlar.','I/You/We/They + V1; He/She/It + V-s','She works every day.','always, usually, often, sometimes, every day'],
+['Present Continuous','Hozir davom etayotgan yoki vaqtinchalik ishlar.','Subject + am/is/are + V-ing','I am studying now.','now, right now, at the moment'],
+['Present Perfect','O‘tmishda sodir bo‘lgan, hozirga aloqador natija yoki tajriba.','Subject + have/has + V3','I have finished my homework.','already, yet, just, ever, never'],
+['Present Perfect Continuous','O‘tmishda boshlanib hozirgacha davom etayotgan jarayon.','Subject + have/has been + V-ing','I have been studying for two hours.','for, since, lately'],
+['Past Simple','O‘tmishda tugagan ish-harakat.','Subject + V2','I visited London last year.','yesterday, ago, last week'],
+['Past Continuous','O‘tmishdagi ma’lum vaqtda davom etayotgan ish.','Subject + was/were + V-ing','I was reading at 8 pm.','while, when, at that time'],
+['Past Perfect','O‘tmishdagi boshqa bir hodisadan oldin tugagan ish.','Subject + had + V3','I had eaten before he arrived.','before, after, by the time'],
+['Past Perfect Continuous','O‘tmishdagi bir nuqtagacha davom etgan jarayon.','Subject + had been + V-ing','I had been waiting for an hour.','for, since, before'],
+['Future Simple','Kelajakdagi qaror, va’da, taklif yoki taxmin.','Subject + will + V1','I will help you.','tomorrow, next week, soon'],
+['Future Continuous','Kelajakdagi ma’lum vaqtda davom etayotgan ish.','Subject + will be + V-ing','I will be studying at 8.','this time tomorrow'],
+['Future Perfect','Kelajakdagi belgilangan vaqtgacha tugagan ish.','Subject + will have + V3','I will have finished by Monday.','by, by then, by Monday'],
+['Future Perfect Continuous','Kelajakdagi vaqtgacha qancha muddat davom etgan jarayon.','Subject + will have been + V-ing','By June, I will have been studying for a year.','for, by the time']
+];
+
+const words=[
+['ability','qobiliyat','/əˈbɪləti/','A1'],['about','haqida','/əˈbaʊt/','A1'],['above','yuqorida','/əˈbʌv/','A1'],['accept','qabul qilmoq','/əkˈsept/','A2'],['accident','baxtsiz hodisa','/ˈæksɪdənt/','A2'],['achieve','erishmoq','/əˈtʃiːv/','B1'],['across','narigi tomoniga','/əˈkrɒs/','A2'],['act','harakat qilmoq','/ækt/','A1'],['action','harakat','/ˈækʃən/','A1'],['active','faol','/ˈæktɪv/','A2'],['actually','aslida','/ˈæktʃuəli/','B1'],['add','qo‘shmoq','/æd/','A1'],['address','manzil','/əˈdres/','A1'],['advice','maslahat','/ədˈvaɪs/','A2'],['afraid','qo‘rqayotgan','/əˈfreɪd/','A2'],['after','keyin','/ˈɑːftə/','A1'],['again','yana','/əˈɡen/','A1'],['agree','rozi bo‘lmoq','/əˈɡriː/','A2'],['air','havo','/eə/','A1'],['answer','javob','/ˈɑːnsə/','A1'],['beautiful','chiroyli','/ˈbjuːtɪfəl/','A1'],['begin','boshlamoq','/bɪˈɡɪn/','A1'],['believe','ishonmoq','/bɪˈliːv/','A2'],['careful','ehtiyotkor','/ˈkeəfəl/','A2'],['challenge','qiyinchilik','/ˈtʃælɪndʒ/','B1'],['choose','tanlamoq','/tʃuːz/','A1'],['difficult','qiyin','/ˈdɪfɪkəlt/','A2'],['experience','tajriba','/ɪkˈspɪəriəns/','B1'],['improve','yaxshilamoq','/ɪmˈpruːv/','B1'],['knowledge','bilim','/ˈnɒlɪdʒ/','B1'],['learn','o‘rganmoq','/lɜːn/','A1'],['language','til','/ˈlæŋɡwɪdʒ/','A1'],['important','muhim','/ɪmˈpɔːtənt/','A1'],['journey','sayohat','/ˈdʒɜːni/','A2'],['kind','mehribon','/kaɪnd/','A1'],['library','kutubxona','/ˈlaɪbrəri/','A1'],['message','xabar','/ˈmesɪdʒ/','A2'],['necessary','zarur','/ˈnesəsəri/','B1'],['opportunity','imkoniyat','/ˌɒpəˈtjuːnəti/','B2'],['possible','mumkin','/ˈpɒsəbəl/','A2'],['question','savol','/ˈkwestʃən/','A1'],['remember','eslamoq','/rɪˈmembə/','A2'],['suggestion','taklif','/səˈdʒestʃən/','B1'],['through','orqali','/θruː/','B1'],['understand','tushunmoq','/ˌʌndəˈstænd/','A1'],['valuable','qimmatli','/ˈvæljuəbəl/','B2'],['wonderful','ajoyib','/ˈwʌndəfəl/','A2'],['wire','sim','/waɪə/','B1'],['yesterday','kecha','/ˈjestədeɪ/','A1'],['zero','nol','/ˈzɪərəʊ/','A1']
+];
+
+const quiz={
+A1:[
+['I ___ a student.',['am','is','are'],'am'],
+['She ___ my sister.',['am','is','are'],'is'],
+['They ___ football every day.',['plays','play','playing'],'play'],
+['He ___ to school.',['go','goes','going'],'goes'],
+['I ___ swim.',['can','cans','am can'],'can'],
+['There ___ a book.',['are','is','be'],'is'],
+['We ___ studying now.',['is','am','are'],'are'],
+['I ___ at home yesterday.',['was','were','am'],'was'],
+['She has ___ apple.',['a','an','the'],'an'],
+['___ you speak English?',['Does','Do','Is'],'Do'],
+['He does not ___ coffee.',['drinks','drink','drinking'],'drink'],
+['The book is ___ the table.',['on','at','between'],'on'],
+['They ___ happy yesterday.',['was','were','is'],'were'],
+['She ___ reading now.',['is','are','am'],'is'],
+['We ___ visit tomorrow.',['will','did','does'],'will'],
+['I have ___ my homework.',['finish','finished','finishing'],'finished'],
+['He ___ play the piano.',['can','cans','is can'],'can'],
+['There ___ two chairs.',['is','are','am'],'are'],
+['Did you ___ him?',['saw','see','seen'],'see'],
+['This is ___ book.',['I','my','me'],'my']
+],
+A2:[
+['There is ___ milk.',['some','many','a few'],'some'],
+['How ___ apples?',['much','many','any'],'many'],
+['She is ___ than me.',['tall','taller','tallest'],'taller'],
+['Yesterday I ___ a film.',['watch','watched','watching'],'watched'],
+['I ___ visit my aunt tomorrow.',['am going to','going','was'],'am going to'],
+['You ___ smoke here.',['mustn’t','don’t have','aren’t'],'mustn’t'],
+['Have you ___ been to London?',['ever','yet','since'],'ever'],
+['He speaks very ___.',['good','well','better'],'well'],
+['This is the ___ building.',['tall','taller','tallest'],'tallest'],
+['I have lived here ___ 2020.',['for','since','during'],'since'],
+['She ___ cooking when I arrived.',['was','were','is'],'was'],
+['You ___ see a doctor.',['should','shouldn’t to','must to'],'should'],
+['There aren’t ___ chairs.',['some','any','much'],'any'],
+['I enjoy ___ books.',['read','reading','to reading'],'reading'],
+['If it rains, I ___ home.',['stay','will stay','stayed'],'will stay'],
+['He used to ___ here.',['live','lived','living'],'live'],
+['The train ___ at 9.',['leave','leaves','leaving'],'leaves'],
+['I haven’t finished ___.',['already','yet','just'],'yet'],
+['This bag is ___.',['mine','my','me'],'mine'],
+['You ___ wear a seat belt.',['have to','can to','should to'],'have to']
+],
+B1:[
+['I have ___ finished.',['yet','just','since'],'just'],
+['If I had time, I ___ travel.',['will','would','did'],'would'],
+['The letter ___ yesterday.',['sent','was sent','is send'],'was sent'],
+['She said she ___ tired.',['is','was','be'],'was'],
+['I have lived here ___ five years.',['since','for','ago'],'for'],
+['By the time we arrived, he ___.',['left','had left','has left'],'had left'],
+['I look forward to ___ you.',['see','seeing','saw'],'seeing'],
+['You ___ be tired after that journey.',['must','can’t','shouldn’t'],'must'],
+['The man ___ lives next door is kind.',['which','who','where'],'who'],
+['If you heat ice, it ___.',['melts','melted','will melting'],'melts'],
+['I wish I ___ taller.',['am','were','will be'],'were'],
+['She asked me where I ___.',['live','lived','am live'],'lived'],
+['He has been working ___ morning.',['for','since','during'],'since'],
+['Despite ___ tired, she continued.',['be','being','was'],'being'],
+['You needn’t ___ early.',['to come','come','coming'],'come'],
+['I’m not used to ___ up early.',['get','getting','got'],'getting'],
+['The meeting was put ___.',['off','up','out'],'off'],
+['Unless you hurry, you ___ late.',['are','will be','were'],'will be'],
+['I would rather ___ at home.',['stay','staying','to stay'],'stay'],
+['The results ___ announced tomorrow.',['will be','will','are being'],'will be']
+],
+B2:[
+['If I had studied, I ___ passed.',['would have','will have','had'],'would have'],
+['She denied ___ the money.',['take','taking','to take'],'taking'],
+['The report ___ by Friday.',['will finish','will be finished','finishes'],'will be finished'],
+['He might ___ forgotten.',['has','have','had'],'have'],
+['Hardly ___ arrived when it started.',['we had','had we','we have'],'had we'],
+['I wish I ___ harder.',['studied','had studied','study'],'had studied'],
+['The person to ___ I spoke was helpful.',['who','whom','which'],'whom'],
+['It’s high time we ___.',['leave','left','will leave'],'left'],
+['She is believed ___ abroad.',['to live','living','live'],'to live'],
+['Not only ___ late, but he forgot.',['he was','was he','he is'],'was he'],
+['I’d rather you ___ that.',['don’t do','didn’t do','not do'],'didn’t do'],
+['He had his car ___.',['repair','repaired','repairing'],'repaired'],
+['The more you practise, ___ you become.',['better','the better','best'],'the better'],
+['Were I you, I ___ apologise.',['will','would','shall'],'would'],
+['She suggested ___ earlier.',['leave','leaving','to leave'],'leaving'],
+['No sooner had we left ___ it rained.',['when','than','then'],'than'],
+['The issue needs ___ carefully.',['consider','considering','to consider'],'considering'],
+['He talks as though he ___ everything.',['knows','knew','know'],'knew'],
+['I regret ___ you that.',['to tell','telling','tell'],'to tell'],
+['The plan, ___ seemed reasonable, failed.',['that','which','what'],'which']
+],
+C1:[
+['Rarely ___ such dedication.',['I have seen','have I seen','I saw'],'have I seen'],
+['Were it not for you, I ___ lost.',['would be','will be','am'],'would be'],
+['She has a tendency ___ details.',['overlook','to overlook','overlooking'],'to overlook'],
+['The proposal warrants ___ further.',['consider','considering','to consider'],'considering'],
+['Little ___ how difficult it would be.',['we knew','did we know','we know'],'did we know'],
+['He is likely ___ the position.',['to get','getting','get'],'to get'],
+['I would sooner you ___ quiet.',['stay','stayed','will stay'],'stayed'],
+['The findings are consistent ___ earlier research.',['to','with','for'],'with'],
+['It is essential that he ___ present.',['is','be','was'],'be'],
+['Much as I ___, I cannot agree.',['admire','am admire','admiring'],'admire'],
+['The issue is far from ___.',['settle','settled','settling'],'settled'],
+['Only after leaving ___ the truth.',['I realised','did I realise','I did realise'],'did I realise'],
+['He objected to ___ treated unfairly.',['be','being','been'],'being'],
+['The results, ___ unexpected, were useful.',['although','albeit','despite'],'albeit'],
+['She spoke as if she ___ the answer.',['knows','knew','known'],'knew'],
+['The matter is worth ___.',['discuss','discussing','to discuss'],'discussing'],
+['Not until later ___ the mistake.',['we noticed','did we notice','we notice'],'did we notice'],
+['His account differs ___ mine.',['from','than','to'],'from'],
+['It is high time the policy ___.',['changes','changed','change'],'changed'],
+['The more complex it gets, ___ it becomes.',['less clear','the less clear','least clear'],'the less clear']
+],
+C2:[
+['So intricate ___ that few understood it.',['was the argument','the argument was','did the argument'],'was the argument'],
+['Had I known, I ___ differently.',['would act','would have acted','will act'],'would have acted'],
+['The evidence falls short ___ conclusive.',['to be','of being','for being'],'of being'],
+['He is anything but ___.',['reliable','reliably','reliance'],'reliable'],
+['Be that as it ___, we must proceed.',['may','might','will'],'may'],
+['The proposal is predicated ___ several assumptions.',['on','at','for'],'on'],
+['Little did she suspect what ___ ahead.',['lay','lies','laid'],'lay'],
+['Were the circumstances ___, I would reconsider.',['otherwise','other','another'],'otherwise'],
+['His remarks were tantamount ___ an admission.',['with','to','for'],'to'],
+['The matter is not so much difficult ___ delicate.',['than','as','but'],'as'],
+['He spoke with a view to ___ support.',['gain','gaining','gained'],'gaining'],
+['Under no circumstances ___ disclosed.',['it should be','should it be','it is'],'should it be'],
+['The theory, however elegant, ___ scrutiny.',['does not withstand','not withstands','is not withstand'],'does not withstand'],
+['She had scarcely finished ___ the phone rang.',['than','when','then'],'when'],
+['The outcome remains contingent ___ approval.',['to','upon','with'],'upon'],
+['I would sooner he ___ the matter.',['had not mentioned','did not mentioned','not mention'],'had not mentioned'],
+['There is little ___ that conclusion.',['to justify','justifying','justified'],'to justify'],
+['The wording is deliberately ___.',['ambiguous','ambiguity','ambiguously'],'ambiguous'],
+['Such was the force of the argument ___ opposition ceased.',['that','which','as'],'that'],
+['Far from ___ the issue, it complicated matters.',['resolve','resolving','resolved'],'resolving']
+]
+};
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function go(p){
+pageName=p;
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+({home,lessons,grammar,words:wordPage,test,profile,skills}[p]||home)();
+window.scrollTo(0,0);
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
 
-const lessonData=[
-['Alphabet','Ingliz alifbosi','Ingliz tilida 26 ta harf bor. Harflarning nomi va so‘z ichidagi tovushi har doim bir xil bo‘lavermaydi.','A, B, C ... Z','Apple — olma; Book — kitob','Harflarni alifbo tartibida ayting.'],
-['Pronouns','Kishilik olmoshlari','Olmoshlar odam yoki narsaning nomi o‘rnida ishlatiladi.','I, you, he, she, it, we, they','I am Asadbek. — Men Asadbekman.','He yoki She qachon ishlatiladi?'],
-['To be','Am, is, are','To be kim yoki nima ekanini, holatni va joylashuvni ifodalaydi.','I am; He/She/It is; You/We/They are','She is a student. — U o‘quvchi.','I bilan qaysi shakl ishlatiladi?'],
-['Articles','A, an, the','A va an birlikdagi sanaladigan ot bilan, the esa aniq narsa haqida gapirganda ishlatiladi.','a + undosh tovush; an + unli tovush','a book; an apple; the sun','Apple oldidan qaysi artikl keladi?'],
-['This and That','This, That, These, Those','This yaqin birlik, that uzoq birlik, these yaqin ko‘plik, those uzoq ko‘plik uchun ishlatiladi.','This is; That is; These are; Those are','These are my books. — Bular mening kitoblarim.','Yaqindagi ko‘plik uchun qaysi so‘z?'],
-['Plural nouns','Birlik va ko‘plik','Ko‘p otlarga -s yoki -es qo‘shiladi. Ayrim otlarning ko‘plik shakli o‘zgaradi.','book → books; box → boxes; child → children','I have two books. — Menda ikkita kitob bor.','Child so‘zining ko‘pligi nima?'],
-['Possessives','Egalik olmoshlari','Egalik olmoshlari biror narsa kimga tegishli ekanini ko‘rsatadi.','my, your, his, her, its, our, their','This is my pen. — Bu mening ruchkam.','They uchun egalik shakli qaysi?'],
-['Have got','Have got / Has got','Have got va has got egalikni ifodalaydi. He, she, it bilan has got ishlatiladi.','I/you/we/they have got; he/she/it has got','She has got a sister. — Uning singlisi bor.','He bilan have yoki has?'],
-['There is / are','Borligini ifodalash','There is birlikdagi, there are esa ko‘plikdagi narsalar mavjudligini bildiradi.','There is + singular; There are + plural','There are three chairs. — Uchta stul bor.','Birlik bilan qaysi shakl ishlatiladi?'],
-['Prepositions','Joy predloglari','Predloglar odam yoki narsaning qayerda joylashganini ko‘rsatadi.','in, on, under, behind, next to, between','The book is on the table. — Kitob stol ustida.','Under nimani anglatadi?'],
-['Present Simple','Hozirgi oddiy zamon','Odatlar, takrorlanadigan ishlar va umumiy haqiqatlar uchun ishlatiladi.','Positive: I/you/we/they + V1; he/she/it + V-s','I study English every day. — Men har kuni ingliz tilini o‘rganaman.','He bilan fe’lga odatda nima qo‘shiladi?'],
-['Present Simple Negative','Present Simple inkor','Inkor gapda do not yoki does not ishlatiladi. Does bilan asosiy fe’lga -s qo‘shilmaydi.','Subject + do/does not + V1','She does not work. — U ishlamaydi.','He bilan do yoki does?'],
-['Present Simple Questions','Present Simple savollar','Savol gap Do yoki Does yordamchi fe’li bilan boshlanadi.','Do/Does + subject + V1?','Do you speak English? — Inglizcha gapirasizmi?','Does he play football? gapida play qanday yoziladi?'],
-['Frequency adverbs','Takrorlanish ravishlari','Bu ravishlar ish-harakat qanchalik tez-tez sodir bo‘lishini bildiradi.','always, usually, often, sometimes, rarely, never','I usually wake up early. — Men odatda erta uyg‘onaman.','Never nimani anglatadi?'],
-['Can / Cannot','Qobiliyat va imkoniyat','Can qobiliyat yoki imkoniyatni, cannot esa qila olmaslikni bildiradi.','Subject + can + V1','I can swim. — Men suza olaman.','Can dan keyin fe’l qanday shaklda keladi?'],
-['Present Continuous','Hozirgi davomiy zamon','Ayni paytda sodir bo‘layotgan ish-harakat uchun ishlatiladi.','Subject + am/is/are + V-ing','She is reading now. — U hozir o‘qiyapti.','They bilan qaysi yordamchi fe’l ishlatiladi?'],
-['Tenses comparison','Present Simple va Continuous','Present Simple odatlarni, Present Continuous esa hozir davom etayotgan ishni bildiradi.','I work every day. / I am working now.','He plays football every Sunday. — U har yakshanba futbol o‘ynaydi.','Now odatda qaysi zamonga ishora qiladi?'],
-['Imperatives','Buyruq va ko‘rsatmalar','Buyruq gaplarda fe’lning birinchi shakli ishlatiladi. Inkor buyruq Don’t bilan boshlanadi.','V1 ... / Don’t + V1','Open the book. — Kitobni och.','Inkor buyruq qanday boshlanadi?'],
-['Was / Were','O‘tgan zamondagi to be','Was va were to be fe’lining o‘tgan zamondagi shakllari.','I/he/she/it was; you/we/they were','I was at home. — Men uyda edim.','They bilan was yoki were?'],
-['Past Simple','O‘tgan oddiy zamon','O‘tmishda boshlangan va tugagan ish-harakatlar uchun ishlatiladi.','Subject + V2; Negative: did not + V1','I visited my friend yesterday. — Kecha do‘stimnikiga bordim.','Did dan keyin fe’l qaysi shaklda keladi?']
-];
-
-const tenseData=[
-['Present Simple','Odatlar, kundalik ishlar va umumiy haqiqatlar.','Subject + V1(s/es)','She works every day.','usually, always, often, every day'],
-['Present Continuous','Hozir sodir bo‘layotgan ishlar.','Subject + am/is/are + V-ing','I am studying now.','now, at the moment, currently'],
-['Present Perfect','O‘tmishda sodir bo‘lgan va hozirga aloqador ishlar.','Subject + have/has + V3','I have finished my homework.','already, yet, just, ever, never'],
-['Present Perfect Continuous','O‘tmishda boshlanib hozirgacha davom etayotgan ishlar.','Subject + have/has been + V-ing','I have been studying for two hours.','for, since, lately'],
-['Past Simple','O‘tmishda tugagan ishlar.','Subject + V2','I visited my friend yesterday.','yesterday, ago, last week'],
-['Past Continuous','O‘tmishda muayyan vaqtda davom etayotgan ish.','Subject + was/were + V-ing','I was reading at 8 pm.','while, when, at 8 pm'],
-['Past Perfect','O‘tmishdagi boshqa bir ishdan oldin tugagan ish.','Subject + had + V3','I had eaten before he came.','before, after, by the time'],
-['Past Perfect Continuous','O‘tmishdagi bir vaqtgacha davom etgan jarayon.','Subject + had been + V-ing','I had been working for hours.','for, since, before'],
-['Future Simple','Kelajakdagi qaror, va’da va taxmin.','Subject + will + V1','I will help you.','tomorrow, next week'],
-['Future Continuous','Kelajakdagi ma’lum vaqtda davom etayotgan ish.','Subject + will be + V-ing','I will be studying at 8.','this time tomorrow'],
-['Future Perfect','Kelajakdagi belgilangan vaqtgacha tugagan ish.','Subject + will have + V3','I will have finished by Monday.','by, by then, by Monday'],
-['Future Perfect Continuous','Kelajakdagi vaqtgacha qancha muddat davom etgan jarayon.','Subject + will have been + V-ing','By June, I will have been studying for a year.','for, by, by the time']
-];
-
-const vocab=[
-['ability','qobiliyat','/əˈbɪləti/','A1'],['about','haqida','/əˈbaʊt/','A1'],
-['above','yuqorida','/əˈbʌv/','A1'],['accept','qabul qilmoq','/əkˈsept/','A2'],
-['accident','baxtsiz hodisa','/ˈæksɪdənt/','A2'],['achieve','erishmoq','/əˈtʃiːv/','B1'],
-['across','narigi tomoniga','/əˈkrɒs/','A2'],['act','harakat qilmoq','/ækt/','A1'],
-['action','harakat','/ˈækʃən/','A1'],['active','faol','/ˈæktɪv/','A2'],
-['actually','aslida','/ˈæktʃuəli/','B1'],['add','qo‘shmoq','/æd/','A1'],
-['address','manzil','/əˈdres/','A1'],['advice','maslahat','/ədˈvaɪs/','A2'],
-['afraid','qo‘rqayotgan','/əˈfreɪd/','A2'],['after','keyin','/ˈɑːftə/','A1'],
-['again','yana','/əˈɡen/','A1'],['agree','rozi bo‘lmoq','/əˈɡriː/','A2'],
-['air','havo','/eə/','A1'],['answer','javob','/ˈɑːnsə/','A1'],
-['beautiful','chiroyli','/ˈbjuːtɪfəl/','A1'],['begin','boshlamoq','/bɪˈɡɪn/','A1'],
-['believe','ishonmoq','/bɪˈliːv/','A2'],['careful','ehtiyotkor','/ˈkeəfəl/','A2'],
-['challenge','qiyinchilik','/ˈtʃælɪndʒ/','B1'],['choose','tanlamoq','/tʃuːz/','A1'],
-['difficult','qiyin','/ˈdɪfɪkəlt/','A2'],['experience','tajriba','/ɪkˈspɪəriəns/','B1'],
-['improve','yaxshilamoq','/ɪmˈpruːv/','B1'],['knowledge','bilim','/ˈnɒlɪdʒ/','B1']
-];
-
 function home(){
+const pct=Math.round(completed.length/120*100);
 app.innerHTML=`
-<div class="hero"><h2>Welcome, ${escapeHTML(username)}! 👋</h2>
-<p>Ingliz tilini bosqichma-bosqich, qulay va samarali o‘rganing.</p></div>
-<div class="card"><h3>📈 Sizning o‘qishingiz</h3>
-<p class="small">Tugallangan darslar: ${learned.length} / 20</p>
-<div class="progress"><div style="width:${learned.length/20*100}%"></div></div></div>
+<section class="hero"><h2>Salom, ${esc(user)}! 👋</h2><p>Bugun ham ingliz tilini o‘rganish uchun ajoyib kun. Har kuni kichik qadam — katta natija!</p><button onclick="go('lessons')">Darsni boshlash →</button></section>
+<h2 class="section-title">Sizning natijalaringiz</h2>
+<div class="card"><div style="display:flex;justify-content:space-between"><b>O‘quv progressi</b><b>${pct}%</b></div><p class="muted">${completed.length} / 120 dars belgilangan</p><div class="progress"><span style="width:${pct}%"></span></div></div>
+<h2 class="section-title">O‘rganish bo‘limlari</h2>
 <div class="grid">
-<div class="card" onclick="go('lessons')"><h3>🎓 Darslar</h3><p class="small">A1 darajadan boshlang</p></div>
-<div class="card" onclick="go('grammar')"><h3>📚 Grammar</h3><p class="small">12 ta ingliz zamoni</p></div>
-<div class="card" onclick="go('words')"><h3>🔤 Lug‘at</h3><p class="small">Yangi so‘zlarni o‘rganing</p></div>
-<div class="card" onclick="go('test')"><h3>📝 Test</h3><p class="small">Bilimingizni tekshiring</p></div>
+<div class="tile" onclick="go('lessons')"><div class="emoji">🎓</div><h3>Darajali darslar</h3><p>A1 dan C2 gacha</p></div>
+<div class="tile" onclick="go('grammar')"><div class="emoji">📚</div><h3>Grammar</h3><p>12 ta zamon</p></div>
+<div class="tile" onclick="go('words')"><div class="emoji">🔤</div><h3>Vocabulary</h3><p>So‘zlar va tarjimalar</p></div>
+<div class="tile" onclick="go('test')"><div class="emoji">📝</div><h3>Level test</h3><p>Bilimingizni tekshiring</p></div>
+<div class="tile" onclick="go('skills')"><div class="emoji">🌍</div><h3>4 Skills</h3><p>Reading va boshqalar</p></div>
+<div class="tile" onclick="go('profile')"><div class="emoji">👤</div><h3>My profile</h3><p>Shaxsiy natijalar</p></div>
 </div>
-<div class="card"><h3>💡 Daily advice</h3><p class="small">Har kuni yangi so‘zlarni gaplarda ishlating. Oz-ozdan, lekin muntazam o‘rganing.</p></div>`;
+<div class="card"><span class="tag">DAILY TIP</span><h3>Har kuni takrorlang</h3><p class="muted">Yangi so‘zni faqat yodlamang. Uni o‘zingiz haqingizdagi gapda ishlating.</p></div>`;
 }
+
 function lessons(){
-app.innerHTML=`<h2>🎓 A1 — Beginner</h2><p class="small">20 ta bosqichma-bosqich dars. Har bir darsni ochib, mavzuni o‘rganing.</p>
-${lessonData.map((l,i)=>`<div class="card lesson" onclick="openLesson(${i})">
-<span class="tag">A1 · ${learned.includes(i)?'Tugallangan':'Lesson '+(i+1)}</span>
-<h3>${i+1}. ${l[0]}</h3><p class="small">${l[1]}</p>
-</div>`).join('')}`;
+app.innerHTML=`<h2 class="section-title">🎓 English courses</h2><p class="muted">Darajangizni tanlang. Har bir darajada 20 ta mavzu mavjud.</p>
+<div class="grid">${levels.map((l,i)=>`<div class="tile" onclick="showLevel('${l}')"><span class="tag">${i===0?'BEGINNER':i===1?'ELEMENTARY':i===2?'INTERMEDIATE':i===3?'UPPER INTERMEDIATE':i===4?'ADVANCED':'PROFICIENCY'}</span><h3>${l} Level</h3><p>20 ta dars · ${curricula[l].filter((x,i)=>completed.includes(l+'-'+i)).length}/20 tugallangan</p></div>`).join('')}</div>`;
 }
-function openLesson(i){
-const l=lessonData[i];
-app.innerHTML=`<button class="secondary" onclick="lessons()">← Darslar</button>
-<h2>${i+1}. ${l[0]}</h2>
-<div class="card"><span class="tag">TUSHUNTIRISH</span><p>${l[2]}</p></div>
-<div class="card"><span class="tag">QOIDA / FORMULA</span><h3>${l[3]}</h3></div>
-<div class="card"><span class="tag">MISOL</span><p>${l[4]}</p></div>
-<div class="card"><span class="tag">MASHQ</span><p>${l[5]}</p>
-<button onclick="markLesson(${i})">${learned.includes(i)?'Tugallangan ✓':'Darsni tugatdim ✓'}</button></div>
-${i>0?'<button class="secondary" onclick="openLesson('+(i-1)+')">← Oldingi dars</button>':''}
-${i<19?'<button onclick="openLesson('+(i+1)+')">Keyingi dars →</button>':''}`;
+function showLevel(level){
+app.innerHTML=`<button class="secondary" onclick="lessons()">← Darajalar</button><h2 class="section-title">${level} — ${level==='A1'?'Beginner':level==='A2'?'Elementary':level==='B1'?'Intermediate':level==='B2'?'Upper Intermediate':level==='C1'?'Advanced':'Proficiency'}</h2><p class="muted">20 ta mavzuni tartib bilan o‘rganing.</p>
+${curricula[level].map((title,i)=>`<div class="card lesson-row" onclick="openLesson('${level}',${i})"><div class="lesson-number">${completed.includes(level+'-'+i)?'✓':i+1}</div><div style="flex:1"><h3>${esc(title)}</h3><p>${level} · Dars ${i+1}</p></div><span>›</span></div>`).join('')}`;
 }
-function markLesson(i){
-if(!learned.includes(i))learned.push(i);
-save();openLesson(i);
+function openLesson(level,i){
+const title=curricula[level][i];
+const detail=lessonDetails[title]||{
+explain:`${title} mavzusida grammatik qoida, gap tuzilishi va to‘g‘ri qo‘llanishni o‘rganamiz. Avval misollarni diqqat bilan o‘qing, keyin o‘zingiz gaplar tuzing.`,
+formula:'Mavzuga qarab gap tuzilishini aniqlang va misollarda qo‘llang.',
+examples:[`I am learning English. — Men ingliz tilini o‘rganyapman.`,`She studies every day. — U har kuni o‘qiydi.`,`We practise together. — Biz birga mashq qilamiz.`],
+tip:'Mavzuni o‘zlashtirish uchun misollarni ovoz chiqarib o‘qing va o‘zingiz ham gap tuzing.'
+};
+app.innerHTML=`<button class="secondary" onclick="showLevel('${level}')">← ${level} darslari</button><h2 class="section-title">${i+1}. ${esc(title)}</h2>
+<div class="card"><span class="tag">LESSON EXPLANATION</span><h3>Tushuntirish</h3><p>${esc(detail.explain)}</p></div>
+<div class="card"><span class="tag">FORMULA</span><h3>Qoida va formula</h3><div class="formula">${esc(detail.formula).replace(/\n/g,'<br>')}</div><p class="muted">${esc(detail.tip)}</p></div>
+<div class="card"><span class="tag">EXAMPLES</span><h3>Misollar</h3>${detail.examples.map(x=>`<div class="example">${esc(x)}</div>`).join('')}</div>
+<div class="card"><span class="tag">PRACTICE</span><h3>Mustaqil mashq</h3><p>Ushbu mavzu asosida 3 ta inglizcha gap yozing. Keyin ularni o‘zbek tiliga tarjima qiling.</p><textarea id="lessonNote" rows="4" placeholder="Javoblaringizni shu yerga yozing..."></textarea><button class="primary" onclick="finishLesson('${level}',${i})">Darsni tugatdim ✓</button></div>
+${i<19?`<button class="primary" onclick="openLesson('${level}',${i+1})">Keyingi dars →</button>`:''}`;
 }
+function finishLesson(level,i){
+const key=level+'-'+i;
+if(!completed.includes(key))completed.push(key);
+store.set('completed',completed);
+alert('Dars progressga qo‘shildi!');
+showLevel(level);
+}
+
 function grammar(){
-app.innerHTML=`<h2>📚 Complete English Grammar</h2><p class="small">Ingliz tilidagi 12 ta zamon. Formulalar va misollar bilan.</p>
-${tenseData.map((t,i)=>`<div class="card"><span class="tag">TENSE ${i+1}</span><h3>${t[0]}</h3><p>${t[1]}</p><div class="example"><b>Formula:</b><br>${t[2]}<br><b>Example:</b><br>${t[3]}<br><b>Signal words:</b><br>${t[4]}</div></div>`).join('')}`;
+app.innerHTML=`<h2 class="section-title">📚 English Grammar</h2><p class="muted">12 ta zamon. Har birida ishlatilish, formula, misol va signal so‘zlari.</p>
+${tenses.map((t,i)=>`<div class="card"><span class="tag">TENSE ${i+1} / 12</span><h3>${t[0]}</h3><p>${t[1]}</p><div class="formula">${esc(t[2])}</div><div class="example"><b>Example:</b><br>${esc(t[3])}</div><p class="muted"><b>Signal words:</b> ${esc(t[4])}</p></div>`).join('')}
+<div class="card"><h3>⚠️ Muhim eslatma</h3><p class="muted">Signal so‘zlar zamonni aniqlashga yordam beradi, lekin zamonni faqat signal so‘zga qarab tanlamang. Gapning ma’nosi va kontekstini ham tekshiring.</p></div>`;
 }
-function words(){
-app.innerHTML=`<h2>🔤 Vocabulary</h2><p class="small">Lug‘at bazasi bosqichma-bosqich 5000 ta so‘zgacha kengaytiriladi. Hozirgi namunaviy ro‘yxat: ${vocab.length} ta.</p>
-<input id="wordSearch" placeholder="So‘zni qidiring..." oninput="renderWords()">
-<select id="wordLevel" onchange="renderWords()"><option value="">Barcha darajalar</option>${['A1','A2','B1','B2','C1','C2'].map(x=>`<option>${x}</option>`).join('')}</select>
-<div id="wordList"></div>`;
+
+function wordPage(){
+app.innerHTML=`<h2 class="section-title">🔤 Vocabulary</h2><p class="muted">Inglizcha so‘zlar, o‘zbekcha tarjima va IPA transkripsiyasi. Hozircha namunaviy baza: ${words.length} ta so‘z. Maqsad: 5000 ta.</p>
+<input id="wordQuery" placeholder="So‘z yoki tarjimani qidiring..." oninput="renderWords()">
+<select id="wordFilter" onchange="renderWords()"><option value="">Barcha darajalar</option>${levels.map(x=>`<option>${x}</option>`).join('')}</select>
+<div id="wordResults"></div>`;
 renderWords();
 }
 function renderWords(){
-const q=(document.getElementById('wordSearch')?.value||'').toLowerCase();
-const level=document.getElementById('wordLevel')?.value||'';
-const filtered=vocab.filter(w=>(!level||w[3]===level)&&w.join(' ').toLowerCase().includes(q));
-document.getElementById('wordList').innerHTML=filtered.map(w=>`<div class="card"><span class="tag">${w[3]}</span><h3>${w[0]} — ${w[1]}</h3><p class="small">${w[2]}</p>
-<button onclick="speak('${w[0]}')">🔊 Listen</button>
-<button class="secondary" onclick="toggleFavorite('${w[0]}')">${favorites.includes(w[0])?'★ Saqlangan':'☆ Sevimli'}</button></div>`).join('')||'<p>So‘z topilmadi.</p>';
+const q=(document.getElementById('wordQuery')?.value||'').toLowerCase();
+const level=document.getElementById('wordFilter')?.value||'';
+const found=words.filter(w=>(!level||w[3]===level)&&w.join(' ').toLowerCase().includes(q));
+document.getElementById('wordResults').innerHTML=found.map(w=>`<div class="card word"><div><span class="tag">${w[3]}</span><h3>${esc(w[0])} — ${esc(w[1])}</h3><p class="muted">${esc(w[2])}</p></div><div><button class="icon-btn" onclick="speak('${w[0]}')">🔊</button><button class="icon-btn" onclick="favorite('${w[0]}')">${favorites.includes(w[0])?'★':'☆'}</button></div></div>`).join('')||'<p class="muted">So‘z topilmadi.</p>';
 }
 function speak(word){
-if(!('speechSynthesis'in window)){alert('Bu qurilmada ovozli o‘qish qo‘llab-quvvatlanmaydi.');return;}
+if(!('speechSynthesis'in window)){alert('Bu brauzer ovozli o‘qishni qo‘llamaydi.');return;}
 speechSynthesis.cancel();
-const u=new SpeechSynthesisUtterance(word);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u);
+const u=new SpeechSynthesisUtterance(word);u.lang='en-GB';u.rate=.82;speechSynthesis.speak(u);
 }
-function toggleFavorite(w){
-favorites.includes(w)?favorites=favorites.filter(x=>x!==w):favorites.push(w);
-save();renderWords();
+function favorite(word){
+favorites.includes(word)?favorites=favorites.filter(x=>x!==word):favorites.push(word);
+store.set('favorites',favorites);renderWords();
 }
-const questions=[
-['I ___ a student.','am','is','are','am'],
-['She ___ my sister.','am','is','are','is'],
-['They ___ football.','plays','play','playing','play'],
-['He ___ to school every day.','go','goes','going','goes'],
-['I ___ swim.','can','cans','am can','can'],
-['There ___ a book on the table.','are','is','be','is'],
-['We ___ studying now.','is','am','are','are'],
-['I ___ at home yesterday.','was','were','am','was'],
-['She has ___ apple.','a','an','the','an'],
-['___ you speak English?','Does','Do','Is','Do'],
-['He does not ___ coffee.','drinks','drinking','drink','drink'],
-['The book is ___ the table.','on','at','between','on'],
-['They ___ happy yesterday.','was','were','is','were'],
-['I have ___ my homework.','finish','finished','finishing','finished'],
-['She ___ reading now.','is','are','am','is'],
-['We ___ visit tomorrow.','will','did','does','will'],
-['I ___ seen this film.','has','have','am','have'],
-['He ___ play the piano.','can','cans','is can','can'],
-['There ___ two chairs.','is','are','am','are'],
-['Did you ___ him?','saw','see','seen','see']
-];
+
 function test(){
-app.innerHTML=`<h2>📝 Level Test</h2><p class="small">Hozircha boshlang‘ich test namunasi. Keyingi bosqichda har bir daraja uchun alohida 20 ta savol bazasi kengaytiriladi.</p>
-<select id="testLevel"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select>
-<button onclick="startTest()">Testni boshlash</button><div id="testArea"></div>`;
+app.innerHTML=`<h2 class="section-title">📝 Level Test</h2><p class="muted">Darajangizni tanlang. Har bir daraja uchun 20 ta savol.</p>
+<div class="grid">${levels.map(l=>`<div class="tile" onclick="startTest('${l}')"><h3>${l}</h3><p>20 ta savol</p></div>`).join('')}</div>
+<div class="card"><h3>Natijalaringiz</h3>${levels.map(l=>`<p class="muted">${l}: ${scores[l]===undefined?'Hali topshirilmagan':scores[l]+'/20'}</p>`).join('')}</div>`;
 }
-function startTest(){
-let i=0,score=0;
-const area=document.getElementById('testArea');
-function show(){
-if(i>=questions.length){
-scores[document.getElementById('testLevel').value]=score;save();
-area.innerHTML=`<div class="card"><h3>Test yakunlandi!</h3><h2>${score} / ${questions.length}</h2><p>Natijangiz saqlandi.</p><button onclick="test()">Qayta test</button></div>`;
-return;
+function startTest(level){
+testState={level,index:0,score:0,chosen:null,checked:false};
+showQuestion();
 }
-let q=questions[i];
-area.innerHTML=`<div class="card"><span class="tag">Savol ${i+1}/${questions.length}</span><h3>${q[0]}</h3>${q.slice(1,4).map((a,n)=>`<button class="answer" onclick="answer(${n})">${a}</button>`).join('')}</div>`;
+function showQuestion(){
+const s=testState,q=quiz[s.level][s.index];
+app.innerHTML=`<button class="secondary" onclick="test()">← Testlar</button><div class="card"><span class="tag">${s.level} · SAVOL ${s.index+1}/20</span><div class="progress"><span style="width:${(s.index+1)*5}%"></span></div><h3 style="margin-top:20px">${esc(q[0])}</h3>
+${q[1].map((a,i)=>`<button class="option ${s.chosen===i?'chosen':''}" onclick="chooseAnswer(${i})" ${s.checked?'disabled':''}>${String.fromCharCode(65+i)}. ${esc(a)}</button>`).join('')}
+${s.checked?`<p style="color:${q[1][s.chosen]===q[2]?'#159b70':'#c34b4b'};font-weight:bold">${q[1][s.chosen]===q[2]?'To‘g‘ri!':'To‘g‘ri javob: '+q[2]}</p>`:''}
+<button class="primary" style="width:100%;margin-top:10px" onclick="${s.checked?'nextQuestion()':'checkAnswer()'}" ${s.chosen===null?'disabled':''}>${s.checked?(s.index===19?'Natijani ko‘rish':'Keyingi savol'):'Javobni tekshirish'}</button></div>`;
 }
-window.answer=function(n){
-let q=questions[i];
-if(q[n+1]===q[4])score++;
-i++;show();
-};
-show();
+function chooseAnswer(i){if(testState.checked)return;testState.chosen=i;showQuestion();}
+function checkAnswer(){
+const s=testState,q=quiz[s.level][s.index];
+s.checked=true;if(q[1][s.chosen]===q[2])s.score++;
+showQuestion();
 }
+function nextQuestion(){
+const s=testState;
+if(s.index===19){
+scores[s.level]=s.score;store.set('scores',scores);
+const percent=s.score*5;
+const result=percent>=90?'Ajoyib natija!':percent>=70?'Yaxshi natija!':percent>=50?'Yana mashq qiling.':'Asosiy mavzularni takrorlang.';
+app.innerHTML=`<div class="hero"><h2>Test yakunlandi!</h2><p>${s.level} darajasi natijangiz</p><h2 style="font-size:38px">${s.score}/20</h2><p>${percent}% · ${result}</p><button onclick="test()">Boshqa test</button></div><div class="card"><p class="muted">Natija profilingizda saqlandi. Bu test natijasi rasmiy CEFR sertifikati hisoblanmaydi.</p></div>`;
+}else{s.index++;s.chosen=null;s.checked=false;showQuestion();}
+}
+
+function skills(){
+app.innerHTML=`<h2 class="section-title">🌍 Four Skills</h2><p class="muted">Til o‘rganishning to‘rt muhim ko‘nikmasi.</p>
+<div class="card"><span class="tag">READING</span><h3>📖 Reading</h3><p>Matnlarni o‘qish, mazmunini tushunish va savollarga javob berish.</p><div class="example">My name is Tom. I live in London. I study English every day.<br><br><b>Question:</b> Where does Tom live?<br><button class="secondary" onclick="alert('London — to‘g‘ri javob!')">London</button></div></div>
+<div class="card"><span class="tag">WRITING</span><h3>✍️ Writing</h3><p>Inglizcha gaplar va kichik matnlar yozish mashqi.</p><textarea rows="5" placeholder="Write about your daily routine..."></textarea></div>
+<div class="card"><span class="tag">LISTENING</span><h3>🎧 Listening</h3><p>Matnni ovoz chiqarib o‘qitish orqali tinglash mashqi. Qurilma ovoz xizmatiga bog‘liq.</p><button class="primary" onclick="speak('Hello. How are you today? I am learning English.')">▶ Tinglash mashqi</button></div>
+<div class="card"><span class="tag">SPEAKING</span><h3>🎤 Speaking</h3><p>Quyidagi savolga ingliz tilida javob berib mashq qiling.</p><h3>Tell me about yourself.</h3><textarea rows="4" placeholder="My name is..."></textarea></div>`;
+}
+
 function profile(){
-app.innerHTML=`<h2>👤 My Profile</h2><div class="card"><h3>Welcome, ${escapeHTML(username)}!</h3>
-<label>Ismingiz</label><input id="nameInput" value="${escapeHTML(username)}">
-<button onclick="saveName()">Saqlash</button></div>
-<div class="card"><h3>📊 O‘quv statistikasi</h3>
-<p>Tugallangan A1 darslari: ${learned.length}/20</p>
-<p>Sevimli so‘zlar: ${favorites.length}</p>
-${Object.entries(scores).map(([k,v])=>`<p>${k} test natijasi: ${v}/20</p>`).join('')}</div>`;
+app.innerHTML=`<h2 class="section-title">👤 My Profile</h2><div class="card"><div class="logo">✦</div><h3>${esc(user)}</h3><p class="muted">English AI learner</p><label>Ismingiz</label><input id="nameField" value="${esc(user)}"><button class="primary" onclick="saveName()">Profilni saqlash</button></div>
+<div class="grid"><div class="card"><h3>${completed.length}</h3><p class="muted">Tugallangan darslar</p></div><div class="card"><h3>${favorites.length}</h3><p class="muted">Sevimli so‘zlar</p></div></div>
+<div class="card"><h3>Test natijalari</h3>${levels.map(l=>`<p class="muted">${l}: ${scores[l]===undefined?'—':scores[l]+'/20'}</p>`).join('')}</div>
+<div class="card"><h3>O‘quv maqsadi</h3><p class="muted">Har kuni ingliz tilini mashq qiling va o‘z progresslaringizni kuzatib boring.</p></div>`;
 }
 function saveName(){
-username=document.getElementById('nameInput').value.trim()||'Student';
-localStorage.setItem('ea_name',username);profile();
+user=document.getElementById('nameField').value.trim()||'Student';
+store.set('user',user);document.getElementById('avatar').textContent=user[0].toUpperCase();profile();
 }
-function escapeHTML(s){
-return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
+document.getElementById('avatar').textContent=user[0].toUpperCase();
 go('home');
 </script>
 </body>
